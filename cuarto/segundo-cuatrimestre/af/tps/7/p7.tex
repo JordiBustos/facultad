@@ -1,0 +1,217 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{enumitem}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+
+% Number sets
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+
+% Functional analysis operators
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}       % Norm
+\newcommand{\seminorm}[1]{\left\lVert #1 \right\rVert}   % Seminorm (same symbol)
+\newcommand{\cl}[1]{\overline{#1}}                       % Closure
+\newcommand{\Int}[1]{{#1}^\circ}                         % Interior
+\newcommand{\bola}[2]{B(#1;#2)}                          % Ball centered at #1 with radius #2
+\newcommand{\EN}[1][E]{(#1,\norm{\cdot})}                % Normed space (E, ||.||); use \EN or \EN[F]
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}   % Inner product
+\newcommand{\LH}{\mathcal{L}(H)}                         % Bounded operators on H
+\newcommand{\AH}{\mathcal{A}(H)}                         % Self-adjoint operators on H
+\newcommand{\Ker}{\operatorname{ker}}                    % Kernel
+\newcommand{\Ran}{\operatorname{R}}                      % Range
+\newcommand{\Lat}{\operatorname{Lat}}                    % Invariant subspaces lattice
+\newcommand{\subesp}{\sqsubseteq}                        % Closed subspace
+
+% Useful shortcuts
+\newcommand{\sii}{\iff}                                  % Si y sólo si
+\newcommand{\imp}{\implies}                              % Implies
+\newcommand{\setdiff}{\smallsetminus}                    % Set difference
+\newcommand{\diam}{\text{diam}}
+
+% Exercise environment
+\newenvironment{ejercicio}[1]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries Ejercicio}\hskip \labelsep {\bfseries #1.}]}{\end{trivlist}}
+
+\setlist[enumerate,1]{label=\alph*), leftmargin=*, itemsep=2pt}
+\setlist[enumerate,2]{label=\roman*., leftmargin=*, itemsep=2pt}
+
+\begin{document}
+
+\title{Análisis Funcional: Trabajo Práctico N°7 - 2026}
+\author{Espacios localmente convexos}
+\date{}
+
+\maketitle
+
+\vspace{0.8cm}
+
+\section{Espacios localmente convexos}
+
+\noindent\textbf{Recordemos:} Sea \( E \) un \( \K \)-EV.
+\begin{itemize}
+    \item La intersección de cualquier cantidad de conjuntos convexos en \( E \) es también convexa.
+    \item Si \( A \subseteq E \) es convexo y \( x \in E \), \( A + x = \{a + x : a \in A\} \) también es convexo.
+    \item Más aún, si \( A, B \subseteq E \) son ambos convexos, \( A + B = \{a + b : a \in A \text{ y } b \in B\} \) también es convexo.
+    \item Si \( A \subseteq E \) es convexo, para todo \( \lambda \in \K \) se tiene que \( \lambda A = \{\lambda a : a \in A\} \) es convexo.
+    \item Dada una topología \( \tau \) que haga de \( E \) un EVT, para todo convexo \( A \subseteq E \) se tiene que su \( \tau \)-clausura \( \cl{A}^{\tau} \) es también convexa.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{ejercicio}{1}
+    Sean \( E \) un EVT y \( K \) un subconjunto convexo de \( E \). Probar que si \( x \in \Int{K} \) e \( y \in \cl{K} \) entonces
+    \[
+        [x, y) = \{(1 - \lambda)x + \lambda y : \lambda \in [0, 1)\} \subseteq \Int{K}.
+    \]
+    Como consecuencia probar:
+    \begin{enumerate}[label=\roman*]
+        \item Si \( K \) es convexo entonces \( \Int{K} \) es convexo.
+        \item Si \( K \) es convexo y \( \Int{K} \neq \varnothing \) entonces \( \cl{K} \) es convexo.
+        \item Sea \( K \) un conjunto tal que \( \Int{K} \neq \varnothing \). Entonces \( \cl{\Int{K}} = \cl{K} \).
+    \end{enumerate}
+\end{ejercicio}
+\begin{proof}
+
+\end{proof}
+
+\begin{ejercicio}{2}
+    Sean \( (E, \tau) \) un ELC y \( K \subseteq E \) un compacto.
+    \begin{enumerate}
+        \item Dado \( F \subseteq E \) cerrado tal que \( F \cap K = \varnothing \), probar que existe \( U \in \mathcal{O}^a_\tau(0) \) convexo tal que \( (F + U) \cap (K + U) = \varnothing \).
+        \item Sean \( K, F \subseteq E \) dos convexos disjuntos y no vacíos, tales que \( K \) es compacto y \( F \) cerrado. Probar que existen \( \varphi \in (E, \tau)^*_{\R} \), \( \varepsilon > 0 \) y \( t \in \R \) tales que
+              \[
+                  \varphi(x) \leq t - \varepsilon < t \leq \varphi(y), \qquad x \in K,\ y \in F.
+              \]
+              En otras palabras, existe un hiperplano cerrado que separa estrictamente \( F \) de \( K \).
+        \item Dados \( F \subseteq E \) un convexo cerrado y \( x \in E \setdiff F \), probar que existe una \( \varphi \in (E, \tau)^*_{\R} \) tal que
+              \[
+                  \varphi(x) < \inf_{y \in F} \varphi(y).
+              \]
+    \end{enumerate}
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{3}
+    Sea \( (E, \tau) \) un espacio localmente convexo. Si \( F \subseteq E \) es cerrado convexo no vacío probar que \( F \) es la intersección de todos los semiespacios cerrados que lo contienen. Es decir,
+    \[
+        F = \bigcap \{H_{\varphi, t} : \varphi \in (E, \tau)^*_{\R},\ t \in \R,\ F \subseteq H_{\varphi, t}\},
+    \]
+    donde \( H_{\varphi, t} = \{x \in E : \varphi(x) \geq t\} \).
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{4}
+    Probar que todo espacio de Banach es localmente convexo.
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{5}
+    Sea \( E \) un espacio de Banach reflexivo y \( F \) un subespacio cerrado de \( E \). Probar que para todo \( x \notin F \) existe un \( x_0 \in F \) tal que \( \norm{x - x_0} = \min\{\norm{x - y} : y \in F\} \).
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{6}
+    Sea \( E \) un EB. Dados \( x \in E \) y una sucesión \( (x_n)_{n \in \N} \) en \( E \), probar que
+    \begin{enumerate}
+        \item Si \( x_n \xrightarrow[n \to \infty]{} x \) entonces \( x_n \xrightarrow[n \to \infty]{w} x \).
+        \item Si \( \dim E < \infty \), vale que \( x_n \xrightarrow[n \to \infty]{} x \) si y sólo si \( x_n \xrightarrow[n \to \infty]{w} x \).
+    \end{enumerate}
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{7}
+    Sea \( E \) un EB. Sea \( x_0 \in E \). Dado \( \varepsilon > 0 \) y un conjunto finito \( \{\varphi_1, \dots, \varphi_k\} \) en \( E^* \) considerar
+    \[
+        V = \{x \in E : |\ip{x - x_0}{\varphi_i}| < \varepsilon,\ i = 1, \dots, k\}.
+    \]
+    Probar que \( V \) es un entorno de \( x_0 \) para la topología \( \sigma(E, E^*) \). Más aún, probar que obtenemos una base de entornos de \( x_0 \) para \( \sigma(E, E^*) \) variando \( \varepsilon \), \( k \) y \( \varphi_i \) en \( E^* \).
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{8}
+    Sea \( E \) un EB. Sea \( \varphi_0 \in E^* \). Dado \( \varepsilon > 0 \) y un conjunto finito \( \{x_1, \dots, x_k\} \) en \( E \) considerar
+    \[
+        V = \{\varphi \in E^* : |\ip{x_i}{\varphi - \varphi_0}| < \varepsilon,\ i = 1, \dots, k\}.
+    \]
+    Probar que \( V \) es un entorno de \( \varphi_0 \) para la topología \( \sigma(E^*, E) \). Más aún, probar que obtenemos una base de entornos de \( \varphi_0 \) para \( \sigma(E^*, E) \) variando \( \varepsilon \), \( k \) y \( x_i \) en \( E \).
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{9}
+    Sea \( E \) un EB de dimensión infinita. Probar que la bola
+    \[
+        B^a_E = \{x \in E : \norm{x} < 1\}
+    \]
+    tiene interior vacío si la pensamos en \( (E, w) \).
+
+    \textbf{Sugerencia:} Usar el ejercicio 7.
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{10}
+    Sea \( E \) un EB. Dados \( \varphi \in E^* \) y una sucesión \( {(\varphi_n)}_{n \in \N} \) en \( E^* \), probar que
+    \begin{enumerate}
+        \item \( \varphi_n \xrightarrow[n \to \infty]{} \varphi \) implica \( \varphi_n \xrightarrow[n \to \infty]{w} \varphi \) implica \( \varphi_n \xrightarrow[n \to \infty]{w^*} \varphi \).
+        \item Si \( \dim E < \infty \), las tres convergencias son equivalentes.
+    \end{enumerate}
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{11}
+    Sea \( E = \ell^\infty(\N) \). Si \( {(\varphi_n)}_{n \in \N} \) es la sucesión en \( E^* \) dada por \( \varphi_n(\vec{x}) = x_n \) para \( \vec{x} = {(x_n)}_{n \in \N} \in E \). Probar que:
+    \begin{enumerate}
+        \item \( \varphi_n \in B_{E^*} \) para todo \( n \in \N \).
+        \item Sin embargo, \( {(\varphi_n)}_{n \in \N} \) no tiene ninguna subsucesión \( w^* \)-convergente.
+    \end{enumerate}
+    ¿Contradice esto el hecho de que \( B_{E^*} \) es \( w^* \)-compacta?
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{12}
+    Sea \( H \) un espacio de Hilbert. Dados \( x \in H \) y una sucesión \( {(x_n)}_{n \in \N} \) en \( H \), probar que:
+    \begin{enumerate}
+        \item \( x_n \xrightarrow[n \to \infty]{w} x \) si y sólo si \( \ip{x_n}{y} \xrightarrow[n \to \infty]{} \ip{x}{y} \) para todo \( y \in H \).
+        \item Si \( \{ e_n : n \in \N \} \) es un sistema ortonormal en \( H \), entonces \( e_n \xrightarrow[n \to \infty]{w} 0 \).
+    \end{enumerate}
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\begin{ejercicio}{13}
+    Probar que \( C[0,1] \) es cerrado en \( L^\infty[0,1] \) con la topología inducida por la norma \( \norm{\cdot}_\infty \) pero no en la topología \( w^* \).
+\end{ejercicio}
+\begin{proof}
+    % Completar
+\end{proof}
+
+\end{document}

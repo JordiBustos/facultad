@@ -387,7 +387,7 @@ Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que 
     \textbf{Caso 1: \( S \) no es un árbol generador.} Por el Corolario~\ref{cor:subconjuntos}, \( (V, S) \) no es conexo, así que tiene al menos dos componentes conexas y alguna de ellas, digamos \( C \subseteq V \), no contiene a \( r \).
     Veamos que la suma de las filas de \( \colS{B_r}{S} \) indexadas por los vértices de \( C \) (que existen en \( B_r \) porque \( r \notin C \)) es nula.
     Sea \( e \in S \). Como \( C \) es una componente conexa de \( (V, S) \), o bien ambos extremos de \( e \) están en \( C \), y entonces contribuyen \( +1 \) y \( -1 \) a la suma en la columna \( e \), o bien ninguno lo está y no contribuyen. En ambos casos la suma en la columna \( e \) es \( 0 \).
-    Como \( C \neq \emptyset \), esto da una combinación lineal no trivial de filas igual a cero, y \( \det \colS{B_r}{S} = 0 \).
+    Como \( C \neq \varnothing \), esto da una combinación lineal no trivial de filas igual a cero, y \( \det \colS{B_r}{S} = 0 \).
 
     \textbf{Caso 2: \( S \) es un árbol generador.} Probaremos, por inducción en \( n \geq 2 \), una afirmación un poco más general:
     \begin{quote}
