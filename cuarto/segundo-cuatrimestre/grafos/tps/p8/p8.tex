@@ -1,26 +1,92 @@
+\begin{definition}[Matching]
+    Sea \( G = (V,E) \) un grafo sin lazos. Un \emph{matching} (o emparejamiento) de \( G \) es un conjunto \( M \subseteq E \) de aristas tal que no hay dos aristas distintas de \( M \) que compartan un extremo.
+\end{definition}
+
+\begin{definition}[Vértices saturados y expuestos]
+    Sea \( M \) un matching de \( G \). Un vértice \( v \) es \emph{\( M \)-saturado} si es extremo de alguna arista de \( M \); en caso contrario es \emph{\( M \)-expuesto}. Notamos \( V(M) \) al conjunto de vértices \( M \)-saturados, y vale \( |V(M)| = 2|M| \). Decimos que \( M \) \emph{satura} a un conjunto \( S \) si \( S \subseteq V(M) \).
+\end{definition}
+
+\begin{definition}[Matching perfecto]
+    Un matching \( M \) de \( G \) es \emph{perfecto} si \( V(M) = V \), es decir, si satura todos los vértices de \( G \).
+\end{definition}
+
+\begin{observation}
+    Todo matching \( M \) de un grafo con \( n \) vértices cumple \( |M| \le \lfloor n/2 \rfloor \). Un matching perfecto tiene exactamente \( n/2 \) aristas; en particular, si \( n \) es impar, \( G \) no tiene matching perfecto.
+\end{observation}
+
+\begin{definition}[Matching máximo y maximal]
+    Un matching \( M \) de \( G \) es \emph{máximo} si no existe en \( G \) ningún matching con más aristas que \( M \). Notamos \( \alpha'(G) \) al tamaño de un matching máximo.
+
+    Un matching \( M \) es \emph{maximal} si no está contenido propiamente en otro matching de \( G \), es decir, si no se le puede agregar ninguna arista de \( G \) sin dejar de ser matching.
+\end{definition}
+
+\begin{observation}\hfill
+    \begin{enumerate}
+        \item[(a)] Todo matching perfecto es máximo, y todo matching máximo es maximal. Las recíprocas son falsas en general.
+        \item[(b)] Un matching \( M \) es maximal si y sólo si toda arista de \( G \) tiene al menos un extremo \( M \)-saturado; equivalentemente, \( V \setminus V(M) \) es un conjunto independiente (Def.~\ref{def:conjunto-independiente}).
+    \end{enumerate}
+\end{observation}
+
+\begin{comment}
+    \begin{proposition}[Cota para matchings maximales]
+        Si \( M \) es un matching maximal de \( G \), entonces
+        \[ \tfrac{1}{2}\,\alpha'(G) \;\le\; |M| \;\le\; \alpha'(G). \]
+    \end{proposition}
+\end{comment}
 \begin{ejercicio}{1}
     Hallar los valores de \( n \) para los cuales \( C_n \) admite un matching perfecto. Adicionalmente, determinar para cada \( n \) el tamaño mínimo de un matching maximal de \( C_n \).
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{2}
+\begin{definition}[Diferencia simétrica]
+    Dados dos conjuntos de aristas \( A, B \subseteq E \), su \emph{diferencia simétrica} es
+    \( A \,\Delta\, B = (A \setminus B) \cup (B \setminus A) \).
+\end{definition}
+
+\begin{proposition}[Diferencia simétrica de dos matchings]
+    Sean \( M, M' \) matchings de \( G \) y sea \( H \) el subgrafo de \( G \) con vértices \( V \) y aristas \( M \,\Delta\, M' \). Entonces todo vértice de \( H \) tiene grado \( \le 2 \), por lo que cada componente conexa de \( H \) (Def.~\ref{def:componente-conexa}) es un vértice aislado, un camino o un ciclo. Además, en cada camino o ciclo las aristas alternan entre \( M \setminus M' \) y \( M' \setminus M \); en particular, los ciclos de \( H \) son pares.
+\end{proposition}
+
+\begin{corollary}[Dos matchings perfectos distintos]\label{cor:dos-matchings-perfectos-distintos}
+    Si \( M \neq M' \) son matchings perfectos de \( G \), entonces todo vértice tiene grado \( 0 \) o \( 2 \) en \( H = (V, M \,\Delta\, M') \), y \( M \,\Delta\, M' \neq \varnothing \). En consecuencia, \( H \) contiene un ciclo (par) cuyas aristas alternan entre \( M \) y \( M' \).
+\end{corollary}
+
+\begin{ejercicioEntregar}{2}
     Probar que todo árbol tiene a lo sumo un matching perfecto.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
-
+    Por el Corolario \(\ref{cor:dos-matchings-perfectos-distintos} \), si un árbol tuviera dos matchings perfectos distintos, su diferencia simétrica contendría un ciclo (par). Por lo tanto, no puede existir tal par de matchings perfectos distintos, pues los árboles no contienen ciclos.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{3}
-    Sea \( S \) el conjunto de vértices saturados por un matching \( M \) en un grafo \( G \). Probar que existe un matching máximo que también satura a todo \( S \). ¿Vale en general que cualquier otro matching máximo satura a \( S \) también?
-\end{ejercicio}
-\begin{proof}
+\begin{definition}[Caminos alternantes y aumentantes]
+    Sea \( M \) un matching de \( G \).
+    \begin{itemize}
+        \item Un \emph{camino \( M \)-alternante} es un camino (Def.~\ref{def:camino}) de \( G \) cuyas aristas pertenecen alternadamente a \( M \) y a \( E \setminus M \).
+        \item Un \emph{camino \( M \)-aumentante} es un camino \( M \)-alternante (de longitud al menos 1) cuyos dos extremos son \( M \)-expuestos. Su primera y su última arista no están en \( M \), por lo que tiene longitud impar y una arista de \( M \) menos que de \( E \setminus M \).
+    \end{itemize}
+\end{definition}
 
+\begin{proposition}[Aumentar un matching]
+    Si \( P \) es un camino \( M \)-aumentante, entonces \( M \,\Delta\, E(P) \) es un matching de \( G \) con \( |M| + 1 \) aristas. Además, \( V(M \,\Delta\, E(P)) = V(M) \cup \{\text{extremos de } P\} \); en particular, todo vértice \( M \)-saturado sigue saturado.
+\end{proposition}
+
+\begin{theorem}[Berge]
+    Un matching \( M \) de \( G \) es máximo si y sólo si \( G \) no contiene ningún camino \( M \)-aumentante.
+\end{theorem}
+
+\begin{ejercicioEntregar}{3}
+    Sea \( S \) el conjunto de vértices saturados por un matching \( M \) en un grafo \( G \). Probar que existe un matching máximo que también satura a todo \( S \). ¿Vale en general que cualquier otro matching máximo satura a \( S \) también?
+\end{ejercicioEntregar}
+\begin{proof}
+    Supongamos que \( M \) es un matching de \( G \) y sea \( S = V(M) \) el conjunto de vértices saturados por \( M \). Si \( M \) no es máximo, por el Teorema de Berge existe un camino \( M \)-aumentante \( P \). Por la proposición sobre aumentar un matching, \( M_1 = M \,\Delta\, E(P) \) es un matching con \( |M_1| = |M| + 1 \) y \( V(M_1) = V(M) \cup \{\text{extremos de } P\} \supseteq S \), por lo que \( M_1 \) sigue saturando a todo \( S \). Como \( G \) es finito, reiterando este procedimiento una cantidad finita de veces obtenemos un matching máximo que satura a todo \( S \).
+
+    Para la segunda pregunta, la respuesta es \textbf{no}: no todo matching máximo satura necesariamente a \( S \). Como contraejemplo, consideremos el camino \( P_3 \) con vértices \( u - v - w \) y aristas \( \{uv, vw\} \), donde \( \alpha'(P_3) = 1 \). Si tomamos el matching \( M = \{uv\} \), resulta \( S = V(M) = \{u, v\} \). Sin embargo, \( M' = \{vw\} \) también es un matching máximo pues \( |M'| = 1 = \alpha'(P_3) \), pero \( V(M') = \{v, w\} \) no satura al vértice \( u \in S \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -29,10 +95,50 @@
     Dos personas juegan un juego sobre un grafo \( G \), alternativamente eligiendo vértices distintos. El jugador 1 comienza eligiendo un vértice. Cada subsecuente elección debe ser adyacente a la anterior (del otro jugador). Así, a medida que avanza el juego, se sigue un camino. Pierde el jugador que no puede realizar ningún movimiento. Probar que el segundo jugador tiene una estrategia ganadora si \( G \) tiene un matching perfecto y que, en caso contrario, es el primer jugador quien la tiene.
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
+
+\begin{comment}
+    \begin{proposition}[Matching perfecto y caminos aumentantes]\label{prop:perfecto-aumentantes}
+        Sea \( M^* \) un matching perfecto de \( G \) y sea \( M \) un matching de \( G \) que no es perfecto. Entonces, para todo vértice \( M \)-expuesto \( r \) existe un camino \( M \)-aumentante con extremo \( r \).
+        (Se obtiene analizando la componente de \( r \) en \( M \,\Delta\, M^* \).)
+    \end{proposition}
+
+    \begin{definition}[Árbol \( M \)-alternante]
+        Sea \( M \) un matching de \( G \) y sea \( r \) un vértice \( M \)-expuesto. Un \emph{árbol \( M \)-alternante con raíz \( r \)} es un subárbol \( T \) de \( G \) con \( r \in V(T) \) tal que todo camino de \( T \) que comienza en \( r \) es \( M \)-alternante y su primera arista no está en \( M \). Los vértices de \( T \) a distancia par de \( r \) se llaman \emph{pares} (la raíz es par) y los de distancia impar se llaman \emph{impares}. Todo vértice impar de \( T \) es \( M \)-saturado y su compañero por \( M \) es un hijo suyo (par).
+    \end{definition}
+
+    \begin{definition}[Blossom]
+        Sea \( M \) un matching de \( G \). Un \emph{blossom} (flor) es un ciclo impar \( B \) de longitud \( 2k+1 \) con exactamente \( k \) aristas de \( M \), tal que el único vértice de \( B \) no cubierto por \( M \cap E(B) \), llamado \emph{base}, es \( M \)-expuesto o es el extremo de un camino \( M \)-alternante de longitud par (el \emph{tallo}) que comienza en un vértice \( M \)-expuesto, termina con una arista de \( M \) en la base y no tiene otros vértices en común con \( B \).
+
+        En la práctica, un blossom aparece al examinar una arista \( uv \in E(G) \setminus E(T) \) con \( u \) y \( v \) \emph{ambos pares} en un árbol \( M \)-alternante \( T \): la arista \( uv \) junto con el camino de \( T \) entre \( u \) y \( v \) forma un ciclo impar, cuya base es el ancestro común más cercano a la raíz.
+    \end{definition}
+
+    \begin{definition}[Contracción de un blossom]
+        Si \( B \) es un blossom, el grafo \( G / B \) se obtiene de \( G \) reemplazando todos los vértices de \( B \) por un único vértice nuevo \( b \), eliminando los lazos que se generan y uniendo \( b \) con cada vértice \( x \notin B \) que fuera adyacente a algún vértice de \( B \). Definimos \( M / B = M \setminus E(B) \), que es un matching de \( G / B \).
+    \end{definition}
+
+    \begin{lemma}[Edmonds]
+        Sea \( B \) un blossom de \( G \) respecto de \( M \). Entonces \( G \) tiene un camino \( M \)-aumentante si y sólo si \( G / B \) tiene un camino \( M / B \)-aumentante. Equivalentemente, \( M \) es máximo en \( G \) si y sólo si \( M / B \) es máximo en \( G / B \). Además, un camino \( M / B \)-aumentante de \( G / B \) que pasa por \( b \) se transforma en uno \( M \)-aumentante de \( G \) expandiendo \( b \) y recorriendo \( B \) por el lado que mantiene la alternancia.
+    \end{lemma}
+
+    \begin{definition}[Algoritmo de Edmonds para matching perfecto (resumen)]
+        Entrada: un grafo \( G \) y un matching \( M \) de \( G \).
+        \begin{enumerate}
+            \item Si \( M \) es perfecto, terminar: \( G \) tiene matching perfecto. Si no, elegir un vértice \( M \)-expuesto \( r \) y empezar con el árbol \( T = \{r\} \) ( \( r \) es par).
+            \item Mientras exista un vértice par \( u \) de \( T \) con una arista \( uv \in E(G) \setminus E(T) \) sin examinar, según el tipo de \( v \):
+                  \begin{enumerate}
+                      \item \( v \notin T \) y \( v \) es \( M \)-expuesto: el camino de \( T \) entre \( r \) y \( u \) seguido de la arista \( uv \) es un camino \( M \)-aumentante \( P \). Reemplazar \( M \) por \( M \,\Delta\, E(P) \) (expandiendo antes los blossoms contraídos) y volver al paso 1.
+                      \item \( v \notin T \) y \( v \) es \( M \)-saturado, con \( vw \in M \): agregar a \( T \) las aristas \( uv \) y \( vw \); \( v \) pasa a ser impar y \( w \) par.
+                      \item \( v \) es impar en \( T \): no hacer nada.
+                      \item \( v \) es par en \( T \): se forma un blossom \( B \). Contraerlo (reemplazar \( G \) por \( G/B \) y \( M \) por \( M/B \), con el vértice \( b \) par) y continuar.
+                  \end{enumerate}
+            \item Si se examinaron todas las aristas sin hallar camino aumentante desde \( r \), no hay camino \( M \)-aumentante con extremo \( r \) (por el Lema de Edmonds, ni en el grafo contraído ni en \( G \)). Por la Proposición~\ref{prop:perfecto-aumentantes}, \( G \) no tiene matching perfecto.
+        \end{enumerate}
+    \end{definition}
+\end{comment}
 
 \begin{ejercicio}{5}
     Determinar si el siguiente grafo (con matching \( M \) en rojo) posee un matching perfecto, usando el algoritmo de caminos alternantes y blossoms.
@@ -41,10 +147,30 @@
     \end{center}
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
+
+\begin{comment}
+    \begin{definition}[Componentes impares]
+        Dado \( S \subseteq V \), \( G - S \) es el grafo que resulta de eliminar de \( G \) los vértices de \( S \) (y las aristas incidentes). Una componente conexa de \( G - S \) (Def.~\ref{def:componente-conexa}) es \emph{impar} si tiene una cantidad impar de vértices. Notamos \( o(G - S) \) a la cantidad de componentes impares de \( G - S \).
+    \end{definition}
+
+    \begin{theorem}[Tutte]
+        Un grafo \( G = (V,E) \) tiene un matching perfecto si y sólo si
+        \[ o(G - S) \le |S| \quad \text{para todo } S \subseteq V. \]
+    \end{theorem}
+
+    \begin{observation}[Uso práctico y paridad]
+        Para probar que \( G \) \emph{no} tiene matching perfecto basta exhibir un conjunto \( S \) con \( o(G - S) > |S| \). Si \( |V| \) es par, entonces \( o(G - S) \equiv |S| \pmod 2 \) para todo \( S \), así que \( o(G - S) > |S| \) implica \( o(G - S) \ge |S| + 2 \).
+    \end{observation}
+
+    \begin{theorem}[Tutte--Berge]
+        Para todo grafo \( G \) con \( n \) vértices,
+        \[ \alpha'(G) = \frac{1}{2} \min_{S \subseteq V} \bigl( n + |S| - o(G - S) \bigr). \]
+    \end{theorem}
+\end{comment}
 
 \begin{ejercicio}{6}
     Encontrar un matching perfecto en el siguiente grafo, o dar una breve demostración de por qué no hay uno.
@@ -53,19 +179,80 @@
     \end{center}
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{7}
-    Dado un conjunto \( S \) de vértices de un grafo, llamamos \( N(S) \) al conjunto de vértices que son adyacentes a al menos uno de \( S \) (en otras palabras, es la unión de las vecindades abiertas de los vértices de \( S \)). Probar que un grafo bipartito \( G \) posee un matching perfecto si y sólo si \( |N(S)| \geq |S| \) para todo subconjunto \( S \) de vértices. Encontrar un conjunto infinito de grafos no bipartitos que cumplen esta condición sin tener un matching perfecto.
-\end{ejercicio}
+Recordemos la noción de grafo bipartito (Def.~\ref{def:bipartito}).
+
+\begin{definition}[Vecindad]
+    Para \( v \in V \), la \emph{vecindad} de \( v \) es \( N(v) = \{ u \in V : uv \in E \} \). Para \( S \subseteq V \), definimos
+    \( N(S) = \bigcup_{v \in S} N(v). \)
+    Notar que \( N(S) \) puede intersecar a \( S \).
+\end{definition}
+
+\begin{theorem}[Hall]
+    Sea \( G \) un grafo bipartito con bipartición \( (X,Y) \). Existe un matching de \( G \) que satura a \( X \) si y sólo si
+    \[ |N(S)| \ge |S| \quad \text{para todo } S \subseteq X. \]
+\end{theorem}
+
+\begin{corollary}[Matching perfecto en bipartitos]
+    Un grafo bipartito \( G \) con bipartición \( (X,Y) \) tiene un matching perfecto si y sólo si \( |X| = |Y| \) y \( |N(S)| \ge |S| \) para todo \( S \subseteq X \).
+\end{corollary}
+
+\begin{corollary}[Bipartitos regulares]
+    Todo grafo bipartito \( k \)-regular (todo vértice tiene grado \( k \)) con \( k \ge 1 \) tiene un matching perfecto.
+\end{corollary}
+
+\begin{proposition}[Necesidad de la condición en cualquier grafo]
+    Si \( G \) (no necesariamente bipartito) tiene un matching perfecto \( M \), entonces \( |N(S)| \ge |S| \) para todo \( S \subseteq V \).
+    (Idea: los compañeros de los vértices de \( S \) por \( M \) son \( |S| \) vértices distintos y pertenecen a \( N(S) \).)
+\end{proposition}
+
+\begin{ejercicioEntregar}{7}
+    Probar que un grafo bipartito \( G \) posee un matching perfecto si y sólo si \( |N(S)| \geq |S| \) para todo subconjunto \( S \) de vértices. Encontrar un conjunto infinito de grafos no bipartitos que cumplen esta condición sin tener un matching perfecto.
+\end{ejercicioEntregar}
 \begin{proof}
+    (\( \Rightarrow \)) Si \( G \) tiene un matching perfecto \( M \), para cualquier \( S \subseteq V \) los compañeros de los vértices de \( S \) mediante \( M \) son \( |S| \) vértices distintos y todos pertenecen a \( N(S) \), luego \( |N(S)| \ge |S| \).
 
+    (\( \Leftarrow \)) Supongamos que \( |N(S)| \ge |S| \) para todo \( S \subseteq V \), y sea \( (X,Y) \) una bipartición de \( G \). Como \( G \) es bipartito, se cumple \( N(X) \subseteq Y \) y \( N(Y) \subseteq X \). Aplicando la hipótesis a \( S = X \) y a \( S = Y \) obtenemos:
+    \[
+        |Y| \ge |N(X)| \ge |X| \qquad \text{y} \qquad |X| \ge |N(Y)| \ge |Y|,
+    \]
+    de donde resulta \( |X| = |Y| \). Además, la condición \( |N(S)| \ge |S| \) vale en particular para todo \( S \subseteq X \). Por el corolario del Teorema de Hall, \( G \) posee un matching perfecto.
+
+    Finalmente, consideremos la familia infinita de ciclos impares \( C_{2n+1} \) con \( n \ge 1 \). Ninguno es bipartito (contienen un ciclo impar) ni admite un matching perfecto (tienen \( 2n+1 \) vértices, cantidad impar). Sin embargo, como \( C_{2n+1} \) es \( 2 \)-regular, para cualquier \( S \subseteq V \) toda arista incidente a \( S \) tiene sus extremos en \( N(S) \) (aportando \( 1 \) al grado de un vértice de \( N(S) \) si cruza entre \( S \) y \( V \setminus S \), o \( 2 \) si tiene ambos extremos en \( S \), pues ambos están en \( N(S) \)). Así,
+    \[
+        2|S| = \sum_{v \in S} d(v) \le \sum_{u \in N(S)} d(u) = 2|N(S)| \implies |N(S)| \ge |S|.
+    \]
 \end{proof}
 
 \vspace{0.5cm}
+
+\begin{definition}[Cubrimiento por vértices]
+    Sea \( G = (V,E) \) un grafo simple. Recordar la definición de conjunto independiente (Def.~\ref{def:conjunto-independiente}); notamos \( \alpha(G) \) al máximo tamaño de un conjunto independiente de \( G \).
+
+    Un \emph{cubrimiento por vértices} de \( G \) es un conjunto \( K \subseteq V \) tal que toda arista de \( G \) tiene al menos un extremo en \( K \). Notamos \( \beta(G) \) al mínimo tamaño de un cubrimiento por vértices de \( G \).
+\end{definition}
+
+\begin{proposition}[Dualidad débil]
+    Si \( M \) es un matching y \( K \) es un cubrimiento por vértices de \( G \), entonces \( |M| \le |K| \). En particular, \( \alpha'(G) \le \beta(G) \).
+\end{proposition}
+
+\begin{corollary}[Certificado de optimalidad]
+    Si \( M \) es un matching y \( K \) es un cubrimiento por vértices de \( G \) con \( |M| = |K| \), entonces \( M \) es un matching máximo y \( K \) es un cubrimiento por vértices mínimo.
+\end{corollary}
+
+\begin{theorem}[König--Egerváry]
+    Si \( G \) es bipartito, entonces \( \alpha'(G) = \beta(G) \).
+\end{theorem}
+
+\begin{proposition}[Construcción del cubrimiento mínimo en bipartitos]
+    Sea \( G \) un grafo bipartito con bipartición \( (X,Y) \) y sea \( M \) un matching máximo de \( G \). Sea \( Z \) el conjunto de vértices que pueden alcanzarse mediante caminos \( M \)-alternantes que comienzan en un vértice \( M \)-expuesto de \( X \) (incluidos esos mismos vértices). Entonces
+    \[ K = (X \setminus Z) \cup (Y \cap Z) \]
+    es un cubrimiento por vértices de \( G \) con \( |K| = |M| \); por lo tanto, es mínimo.
+\end{proposition}
 
 \begin{ejercicio}{8}
     Hallar un matching máximo para cada uno de los siguientes grafos bipartitos. Probar que la solución hallada es óptima exhibiendo un cubrimiento mínimo por vértices.
@@ -74,28 +261,90 @@
     \end{center}
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{9}
+\begin{definition}[Cubrimiento por aristas]
+    Un \emph{cubrimiento por aristas} de \( G \) es un conjunto \( F \subseteq E \) tal que todo vértice de \( G \) es extremo de alguna arista de \( F \). Existe si y sólo si \( G \) no tiene vértices aislados. En ese caso, notamos \( \beta'(G) \) al mínimo tamaño de un cubrimiento por aristas de \( G \).
+\end{definition}
+
+\begin{observation}
+    Un conjunto \( S \subseteq V \) es independiente si y sólo si \( V \setminus S \) es un cubrimiento por vértices.
+\end{observation}
+
+\begin{proposition}[Gallai]
+    Sea \( G \) un grafo simple con \( n \) vértices. Entonces:
+    \begin{enumerate}
+        \item[(a)] \( \alpha(G) + \beta(G) = n \).
+        \item[(b)] Si \( G \) no tiene vértices aislados, \( \alpha'(G) + \beta'(G) = n \).
+    \end{enumerate}
+    En particular, si \( G \) es bipartito y no tiene vértices aislados, por König--Egerváry vale también \( \alpha(G) = \beta'(G) \).
+\end{proposition}
+
+\begin{ejercicioEntregar}{9}
     Para cada uno de \( \alpha, \alpha', \beta, \beta' \), caracterizar a los grafos simples para los cuales el valor del parámetro es igual a \( 1 \).
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
-
+    Caracterizamos los grafos simples \( G = (V,E) \) para cada parámetro:
+    \begin{itemize}
+        \item \( \alpha(G) = 1 \) si y sólo si \( G \) tiene al menos un vértice y no contiene ningún conjunto independiente de tamaño \( 2 \) (es decir, todo par de vértices distintos es adyacente). Por lo tanto, \( G \cong K_n \) con \( n \ge 1 \).
+        \item \( \alpha'(G) = 1 \) si y sólo si \( G \) posee al menos una arista y cualesquiera dos aristas comparten un extremo. Estructuralmente, \( G \) consiste en una estrella \( K_{1,m} \) (\( m \ge 1 \)) o un triángulo \( K_3 \), junto con una cantidad arbitraria (posiblemente nula) de vértices aislados.
+        \item \( \beta(G) = 1 \) si y sólo si \( G \) posee al menos una arista (de lo contrario \( \beta(G) = 0 \)) y existe un único vértice incidente a todas las aristas de \( G \). Es decir, \( G \) consiste en una estrella \( K_{1,m} \) (\( m \ge 1 \)) junto con cero o más vértices aislados.
+        \item \( \beta'(G) = 1 \) si y sólo si \( G \cong K_2 \) (un grafo de exactamente \( 2 \) vértices unidos por \( 1 \) arista). En efecto, por definición \( \beta'(G) \) exige que \( G \) no tenga vértices aislados, y si una sola arista cubre todos los vértices de \( G \), necesariamente \( |V| = 2 \) y \( |E| = 1 \).
+    \end{itemize}
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{10}
+\begin{definition}[Peso de un matching]
+    Sea \( G = (V,E) \) un grafo con pesos \( w : E \to \mathbb{R} \) en las aristas. El \emph{peso} de un matching \( M \) es \( w(M) = \sum_{e \in M} w(e) \). Un matching es de \emph{peso máximo} si maximiza \( w(M) \) entre todos los matchings de \( G \).
+\end{definition}
+
+\begin{ejercicioEntregar}{10}
     Sea \( G \) un grafo con pesos en sus aristas. Un matching \( M \) de \( G \) es de peso máximo si maximiza la suma de los pesos de sus aristas. Usando pesos no negativos para las aristas, construir un grafo de cuatro vértices tal que su matching de peso máximo no es un matching de tamaño máximo.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
-
+    Sea \( G \) un camino de vértices \( a - b - c - d \) con pesos 1, 3, 1 respectivamente, tiene como matching de peso máximo \( \{bc\} \) de peso 3 y tamaño 1, mientras que el matching de tamaño máximo es \( \{ab, cd\} \) de peso 2.
 \end{proof}
 
 \vspace{0.5cm}
+
+\begin{comment}
+    \begin{definition}[Cubrimiento ponderado]
+        Sea \( G \) un grafo con pesos \( w \) no negativos en las aristas. Un \emph{cubrimiento ponderado} (o cubrimiento por vértices ponderado) es una función \( c : V \to \mathbb{R}_{\ge 0} \) tal que
+        \[ c(u) + c(v) \ge w(uv) \quad \text{para toda arista } uv \in E. \]
+        Su \emph{costo} es \( \sum_{v \in V} c(v) \).
+    \end{definition}
+
+    \begin{proposition}[Dualidad débil ponderada]
+        Si \( M \) es un matching y \( c \) es un cubrimiento ponderado de \( G \), entonces \( w(M) \le \sum_{v} c(v) \). Vale la igualdad si y sólo si toda arista \( uv \in M \) cumple \( c(u) + c(v) = w(uv) \) y todo vértice \( v \) con \( c(v) > 0 \) es \( M \)-saturado.
+    \end{proposition}
+
+    \begin{theorem}[Egerváry]
+        Si \( G \) es bipartito con pesos no negativos en las aristas, el máximo peso de un matching es igual al mínimo costo de un cubrimiento ponderado.
+    \end{theorem}
+
+    \begin{definition}[Subgrafo de igualdad]
+        Dado un cubrimiento ponderado \( c \), el \emph{subgrafo de igualdad} \( G_c \) es el subgrafo de \( G \) con los mismos vértices y con las aristas \( uv \) tales que \( c(u) + c(v) = w(uv) \).
+    \end{definition}
+
+    \begin{corollary}
+        Si \( c \) es un cubrimiento ponderado de \( G \) y \( M \) es un matching de \( G_c \) que satura a todo vértice \( v \) con \( c(v) > 0 \), entonces \( M \) es un matching de peso máximo de \( G \), \( c \) es un cubrimiento ponderado de costo mínimo y \( w(M) = \sum_v c(v) \).
+    \end{corollary}
+
+    \begin{definition}[Algoritmo húngaro (Kuhn--Munkres)]
+        Entrada: un grafo bipartito con bipartición \( (X,Y) \), \( |X| = |Y| = n \), y pesos no negativos en las aristas. Si el grafo no es completo, se completa a \( K_{n,n} \) (Def.~\ref{def:kmn}) con aristas de peso \( 0 \) (y se agregan vértices si \( |X| \neq |Y| \)).
+        \begin{enumerate}
+            \item \emph{Inicialización.} Definir \( c(y) = 0 \) para todo \( y \in Y \) y \( c(x) = \max_{y \in Y} w(xy) \) para todo \( x \in X \); \( c \) es un cubrimiento ponderado. Construir \( G_c \) y hallar un matching máximo \( M \) de \( G_c \).
+            \item Si \( M \) es perfecto, terminar: \( M \) es un matching de peso máximo (descartando las aristas de peso \( 0 \) agregadas) y \( w(M) = \sum_v c(v) \).
+            \item Si no, sea \( Z \) el conjunto de vértices alcanzables en \( G_c \) mediante caminos \( M \)-alternantes desde los vértices \( M \)-expuestos de \( X \), y sean \( R = Z \cap X \) y \( T = Z \cap Y \). Calcular
+                  \[ \varepsilon = \min \{\, c(x) + c(y) - w(xy) \;:\; x \in R,\ y \in Y \setminus T \,\} > 0. \]
+            \item Actualizar: \( c(x) \leftarrow c(x) - \varepsilon \) para \( x \in R \), y \( c(y) \leftarrow c(y) + \varepsilon \) para \( y \in T \). El nuevo \( c \) sigue siendo un cubrimiento ponderado, el matching \( M \) sigue siendo un matching de \( G_c \) y el costo de \( c \) disminuye. Reconstruir \( G_c \), ampliar \( M \) a un matching máximo de \( G_c \) y volver al paso 2.
+        \end{enumerate}
+    \end{definition}
+\end{comment}
 
 \begin{ejercicio}{11}
     Aplicar el algoritmo húngaro para hallar un matching de peso máximo en el siguiente grafo.

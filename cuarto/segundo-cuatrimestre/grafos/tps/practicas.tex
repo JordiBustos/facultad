@@ -27,6 +27,7 @@
 \definecolor{mediumgray}{RGB}{100, 100, 100}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\usepackage{comment}
 
 % --- TikZ y Estilos para Grafos ---
 \usepackage{tikz}
@@ -53,11 +54,13 @@
 
 % --- Entornos Matemáticos ---
 \theoremstyle{plain}
-\newtheorem{proposicion}{Proposición}[section]
-\newtheorem{teorema}{Teorema}[section]
-
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{theorem}{Teorema}[section]
 \theoremstyle{definition}
 \newtheorem{definition}{Definición}[section]
+\newtheorem{observation}[definition]{Observación}
+\newtheorem{lemma}[definition]{Lema}
+\newtheorem{corollary}[definition]{Corolario}
 
 % --- Entorno de Ejercicio Estético ---
 \newtcolorbox{ejercicio}[1]{
@@ -158,7 +161,7 @@
 
     \vspace{3cm}
 
-    {\large \textbf{Resolución de Prácticas I -- VII}}\\
+    {\large \textbf{Resolución de Prácticas I -- X}}\\
     {\normalsize Teoría de Grafos}
 
     \vspace{2.5cm}
