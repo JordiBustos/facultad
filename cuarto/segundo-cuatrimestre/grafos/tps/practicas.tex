@@ -5,10 +5,11 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\textit{Teoría de Grafos}}
-\fancyhead[R]{\textit{Bustos Jordi}}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\textcolor{darkblue}{\textit{Teoría de Grafos}}}
+\fancyhead[R]{\textcolor{mediumgray}{\textit{Bustos Jordi}}}
+\fancyfoot[C]{\textcolor{darkblue}{\thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{darkblue}\hrule width\headwidth height\headrulewidth}}
 
 % --- Matemática e Idioma ---
 \usepackage{amsmath,amsthm,amssymb}
@@ -25,7 +26,27 @@
 \usepackage{booktabs}
 \definecolor{darkblue}{RGB}{0, 51, 102}
 \definecolor{mediumgray}{RGB}{100, 100, 100}
+\definecolor{accentblue}{RGB}{0, 102, 204}
 \usepackage{enumitem}
+\usepackage{titlesec}
+
+% --- Formato de títulos ---
+\titleformat{\section}
+    {\Large\bfseries\color{darkblue}}
+    {\thesection.}
+    {0.5em}
+    {}
+    [\vspace{0.3em}\noindent\textcolor{darkblue}{\rule{\textwidth}{1.2pt}}]
+\titleformat{\subsection}
+    {\large\bfseries\color{accentblue}}
+    {\thesubsection.}
+    {0.5em}
+    {}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{accentblue}}
+    {\thesubsubsection.}
+    {0.5em}
+    {}
 \usepackage{graphicx}
 \usepackage{comment}
 
@@ -53,19 +74,35 @@
 \usepackage{etoolbox}
 
 % --- Entornos Matemáticos ---
-\theoremstyle{plain}
+\newtheoremstyle{azulplain}{0.6em}{0.6em}{\itshape}{0pt}{\bfseries\color{darkblue}}{.}{0.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (\textcolor{accentblue}{#3})}}
+\newtheoremstyle{azuldef}{0.6em}{0.6em}{}{0pt}{\bfseries\color{accentblue}}{.}{0.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (\textcolor{accentblue}{#3})}}
+\theoremstyle{azulplain}
 \newtheorem{proposition}{Proposición}[section]
 \newtheorem{theorem}{Teorema}[section]
-\theoremstyle{definition}
+\theoremstyle{azuldef}
 \newtheorem{definition}{Definición}[section]
 \newtheorem{observation}[definition]{Observación}
 \newtheorem{lemma}[definition]{Lema}
 \newtheorem{corollary}[definition]{Corolario}
 
+% --- Entornos para el Final (El teorema de Kirchhoff) ---
+\theoremstyle{azulplain}
+\newtheorem{teorema}{Teorema}[subsection]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{corolario}[teorema]{Corolario}
+\theoremstyle{azuldef}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{observacion}[teorema]{Observación}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\colS}[2]{\operatorname{col}_{#2}(#1)}
+\newcommand{\filS}[2]{\operatorname{fil}_{#2}(#1)}
+
 % --- Entorno de Ejercicio Estético ---
 \newtcolorbox{ejercicio}[1]{
-    colback=blue!2!white,      % Fondo súper sutil
-    colframe=blue!40!black,    % Borde elegante
+    colback=accentblue!4!white, % Fondo súper sutil
+    colframe=darkblue,          % Borde elegante
     fonttitle=\bfseries,
     title=Ejercicio #1,
     arc=3mm,                   % Bordes redondeados
@@ -136,7 +173,7 @@
 }
 
 % --- Hipervínculos ---
-\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black]{hyperref}
+\usepackage[colorlinks=true, linkcolor=darkblue, urlcolor=accentblue, citecolor=darkblue]{hyperref}
 
 \begin{document}
 
@@ -188,44 +225,56 @@
 \tableofcontents
 \clearpage
 
-\section{Práctica I}
+\section{Práctica I - Introducción}
 \input{p1/p1.tex}
 \clearpage
 
-\section{Práctica II}
+\section{Práctica II - Grafos conexos}
 \input{p2/p2.tex}
 \clearpage
 
-\section{Práctica III}
+\section{Práctica III - Grafos bipartitos}
 \input{p3/p3.tex}
 \clearpage
 
-\section{Práctica IV}
+\section{Práctica IV - Circuitos eulerianos}
 \input{p4/p4.tex}
 \clearpage
 
-\section{Práctica V}
+\section{Práctica V - Ciclos hamiltonianos}
 \input{p5/p5.tex}
 \clearpage
 
-\section{Práctica VI}
+\section{Práctica VI - Grados y digrafos}
 \input{p6/p6.tex}
 \clearpage
 
-\section{Práctica VII}
+\section{Práctica VII - Árboles}
 \input{p7/p7.tex}
 \clearpage
 
-\section{Práctica VIII}
+\section{Práctica VIII - Matchings}
 \input{p8/p8.tex}
 \clearpage
 
-\section{Práctica IX}
+\section{Práctica IX - Conectividad}
 \input{p9/p9.tex}
 \clearpage
 
-\section{Práctica X}
+\section{Práctica X - Coloreo de grafos}
 \input{p10/p10.tex}
 \clearpage
+
+% --- FINAL: El teorema de Kirchhoff ---
+\section{El teorema de Kirchhoff}
+\input{final/final.tex}
+\clearpage
+
+\renewcommand{\refname}{Referencias Bibliográficas}
+\addcontentsline{toc}{section}{Referencias Bibliográficas}
+\begin{thebibliography}{99}
+    \bibitem{kirchhoff} Kirchhoff, G. (1847). Über die Auflösung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Ströme geführt wird. \textit{Annalen der Physik und Chemie}, 72, 497--508.
+    \bibitem{west} West, D. B. (2001). \textit{Introduction to Graph Theory} (2nd ed.). Prentice Hall. [Sección 2.2: Matrix Tree Theorem]
+\end{thebibliography}
 
 \end{document}

@@ -1,209 +1,8 @@
-\documentclass[12pt,a4paper]{article}
+\subsection{Introducción}
 
-% --- Paquetes Esenciales ---
-\usepackage[utf8]{inputenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{amsmath, amsthm, amssymb, amsfonts}
-\usepackage{geometry}
-\usepackage{enumitem}
-\usepackage{hyperref}
-\usepackage{xcolor}
-\usepackage{fancyhdr}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{tcolorbox}
-\usepackage{titlesec}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\subsubsection{Contar árboles generadores}
 
-% --- Configuración de Página ---
-\geometry{left=2.8cm, right=2.8cm, top=3.2cm, bottom=3.2cm, headheight=14.5pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.8em plus 0.4em minus 0.2em}
-
-% --- Configuración de Hipervínculos ---
-\hypersetup{
-    colorlinks=true,
-    linkcolor=darkblue,
-    urlcolor=darkblue,
-    citecolor=darkblue,
-    bookmarksnumbered=true
-}
-
-% --- Colores Profesionales ---
-\definecolor{darkblue}{RGB}{0, 51, 102}
-\definecolor{lightgray}{RGB}{240, 240, 240}
-\definecolor{mediumgray}{RGB}{100, 100, 100}
-\definecolor{accentblue}{RGB}{0, 102, 204}
-
-% --- Encabezados y Pies de Página ---
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\textcolor{darkblue}{\textbf{El teorema de Kirchhoff}}}
-\fancyhead[R]{\textcolor{mediumgray}{Teoría de Grafos}}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.5pt}
-\renewcommand{\headrule}{\color{darkblue}\hrule width\headwidth height\headrulewidth \kern-\headrulewidth}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Definición de Entornos Matemáticos con Estilo ---
-\newtheoremstyle{profesional}%
-    {0.5em}%
-    {0.5em}%
-    {}%
-    {0pt}%
-    {\textbf{\color{darkblue}}}%
-    {.}%
-    {0.5em}%
-    {\textbf{\thmname{#1}\thmnumber{ #2}\thmnote{ (\textcolor{accentblue}{\textbf{#3}})}}}%
-
-\theoremstyle{profesional}
-\newtheorem{teorema}{Teorema}[subsection]
-\newtheorem{lemma}[teorema]{Lema}
-\newtheorem{proposicion}[teorema]{Proposición}
-\newtheorem{corolario}[teorema]{Corolario}
-
-% --- Estilo para definiciones ---
-\newtheoremstyle{definicion-style}%
-    {0.5em}%
-    {0.5em}%
-    {}%
-    {0pt}%
-    {\textbf{\color{accentblue}}}%
-    {.}%
-    {0.5em}%
-    {\textbf{\thmname{#1}\thmnumber{ #2}\thmnote{ (\textcolor{accentblue}{\textbf{#3}})}}}%
-
-\theoremstyle{definicion-style}
-\newtheorem{definicion}[teorema]{Definición}
-\newtheorem{ejemplo}[teorema]{Ejemplo}
-
-% --- Estilo para observaciones ---
-\newtheoremstyle{observacion-style}%
-    {0.5em}%
-    {0.5em}%
-    {\color{mediumgray}\itshape}%
-    {0pt}%
-    {\textbf{\color{accentblue}}}%
-    {.}%
-    {0.5em}%
-    {\textbf{\thmname{#1}\thmnumber{ #2}\thmnote{ (\textcolor{accentblue}{\textbf{#3}})}}}%
-\theoremstyle{observacion-style}
-\newtheorem{observacion}[teorema]{Observación}
-
-% --- Macros útiles ---
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Q}{\mathbb{Q}}
-\newcommand{\abs}[1]{\left| #1 \right|}
-\newcommand{\colS}[2]{\operatorname{col}_{#2}(#1)}
-\newcommand{\filS}[2]{\operatorname{fil}_{#2}(#1)}
-
-% --- Configuración de tcolorbox para teoremas ---
-\tcbset{
-    colback=white,
-    colframe=darkblue,
-    boxrule=0.5pt,
-    arc=2pt,
-    left=3pt,
-    right=3pt,
-    top=3pt,
-    bottom=3pt
-}
-
-% --- Estilos de TikZ para grafos ---
-\tikzset{
-    vertex/.style={circle, draw=darkblue, fill=lightgray, thick, inner sep=1pt, minimum size=6.5mm, font=\small},
-    edge/.style={thick, darkblue},
-    directed/.style={edge, -{Stealth[length=2.5mm]}}
-}
-
-% --- Formato de títulos de secciones ---
-\titleformat{\section}
-    {\Large\bfseries\color{darkblue}}
-    {\thesection.}
-    {0.5em}
-    {}
-    [\vspace{0.3em}\noindent\textcolor{darkblue}{\rule{\textwidth}{1.5pt}}]
-
-\titleformat{\subsection}
-    {\large\bfseries\color{accentblue}}
-    {\thesubsection.}
-    {0.5em}
-    {}
-
-\titleformat{\subsubsection}
-    {\normalsize\bfseries\color{accentblue}}
-    {\thesubsubsection.}
-    {0.5em}
-    {}
-
-\begin{document}
-
-% --- PORTADA PROFESIONAL ---
-\thispagestyle{empty}
-\begin{center}
-    \includegraphics[width=4cm]{logo_unlp.png}
-
-    \textcolor{darkblue}{\rule{\linewidth}{2pt}}
-
-    \vspace{0.5cm}
-    {\large \textbf{UNIVERSIDAD NACIONAL DE LA PLATA}}\\
-    {\normalsize Facultad de Ciencias Exactas}\\
-    {\normalsize Departamento de Matemática}\\
-
-    \vspace{0.5cm}
-    \textcolor{darkblue}{\rule{\linewidth}{2pt}}
-
-    \vspace{2.5cm}
-
-    {\Huge \textbf{\textcolor{darkblue}{El teorema}}}\\[0.3cm]
-    {\Huge \textbf{\textcolor{darkblue}{de Kirchhoff}}}\\[0.3cm]
-    {\Large \textcolor{mediumgray}{(\textit{Matrix Tree Theorem})}}\\
-
-    \vspace{3cm}
-
-    {\large \textbf{Examen Final}}\\
-    {\normalsize Teoría de Grafos}
-
-    \vspace{2.5cm}
-
-    {\normalsize
-        \renewcommand{\arraystretch}{1.3} % Da un poco más de aire a las filas
-        \begin{tabular}{>{\bfseries\color{darkblue}}l l}
-            Autor:   & Jordi Bustos               \\
-            Fecha:   & \today                     \\
-            Carrera: & Licenciatura en Matemática
-        \end{tabular}
-    }
-
-    \vfill
-
-    {\footnotesize \textcolor{mediumgray}{%
-            Este documento presenta el teorema de Kirchhoff para contar árboles generadores \\
-            junto con los resultados preliminares necesarios para demostrarlo. \\
-        }}
-
-    \vspace{1cm}
-\end{center}
-
-\newpage
-
-% --- ÍNDICE ---
-\tableofcontents
-\thispagestyle{empty}
-\newpage
-
-% --- CUERPO DEL TRABAJO ---
-\section{Introducción}
-
-\subsection{Contar árboles generadores}
-
-Dado un grafo conexo, ¿de cuántas maneras se lo puede ``podar'' hasta dejarlo como un árbol que pase por todos sus vértices? Un grafo con \( m \) aristas tiene \( 2^m \) subconjuntos de aristas, y en principio habría que revisar
-cada uno de ellos, así que a priori la cuenta parece una pesadilla combinatoria. Sin embargo, existe una fórmula \emph{determinantal} que reduce todo a calcular el determinante de una matriz de tamaño \( (n-1) \times (n-1) \). Es el teorema que vamos a demostrar.
+Dado un grafo conexo, ¿de cuántas maneras se lo puede ``podar'' hasta dejarlo como un árbol que pase por todos sus vértices? Un grafo con \( m \) aristas tiene \( 2^m \) subconjuntos de aristas, y en principio habría que revisarlos a mano, así que a priori el problema parece imposible. Sin embargo, existe una fórmula \emph{determinantal} que reduce la respuesta al problema a un determinante de una matriz de tamaño \( (n-1) \times (n-1) \). Es el teorema que vamos a demostrar.
 
 La fórmula se debe a G.~Kirchhoff, quien la obtuvo en 1847 al estudiar corrientes en redes eléctricas (ver~\cite{kirchhoff}), y por eso lleva su nombre. En inglés se la conoce como \emph{Matrix Tree Theorem}, ya que relaciona matrices con árboles.
 
@@ -215,19 +14,19 @@ La fórmula se debe a G.~Kirchhoff, quien la obtuvo en 1847 al estudiar corrient
     donde \( \tau(G) \) es la cantidad de árboles generadores de \( G \).
 \end{teorema}
 
-Todavía no definimos la matriz laplaciana, pero eso viene enseguida. Un detalle llamativo es que el resultado \textbf{no depende} del vértice \( r \) que se elimine.
+Todavía no definimos la matriz laplaciana, pero eso viene enseguida. Un detalle pintoresco es que el resultado \textbf{no depende} del \( r \) que se elimine.
 
-La demostración que presentamos es la clásica (ver~\cite{west}), y se apoya en tres ingredientes:
+La demostración que presentamos es la clásica (ver~\cite{west}), y se apoya en tres cuestiones:
 \begin{enumerate}[label=\arabic*.]
     \item la factorización \( L = B B^{T} \), donde \( B \) es la matriz de incidencia orientada del grafo;
     \item la fórmula de Cauchy--Binet, que expresa el determinante de un producto de matrices rectangulares como una suma de productos de menores;
     \item el hecho de que los menores maximales de \( B \) valen \( \pm 1 \) o \( 0 \), según el conjunto de aristas correspondiente sea o no un árbol generador.
 \end{enumerate}
-Todo lo necesario se desarrolla en este texto, que es autocontenido.
+Todo lo necesario se desarrolla en este texto, salvo la fórmula de Cauchy--Binet que se puede consultar en algún libro de álgebra lineal.
 
-\subsection{Notaciones básicas}
+\subsubsection{Notaciones básicas}
 
-Para no aburrir, no vamos a definir todos los símbolos habituales. A continuación va una lista de cosas necesarias:
+Para no aburrir, definiremos a continuación sólo las cosas necesarias:
 
 \begin{itemize}[leftmargin=2em]
     \item Un \emph{grafo} \( G = (V, E) \) es simple (sin lazos ni aristas múltiples) y finito. Escribimos \( n = \abs{V} \), \( m = \abs{E} \), y \( V = \{1, \ldots, n\} \) cuando haga falta numerar los vértices.
@@ -240,11 +39,11 @@ Para no aburrir, no vamos a definir todos los símbolos habituales. A continuaci
 
 \newpage
 % =====================================================================
-\section{Preliminares}\label{sec:prelim}
+\subsection{Preliminares}\label{sec:prelim}
 
 Esta sección es de preliminares. Nada de lo que sigue es profundo, pero conviene tenerlo enunciado y probado desde el principio, para no enturbiar la prueba principal.
 
-\subsection{Árboles generadores}
+\subsubsection{Árboles generadores}
 
 \begin{definicion}[Camino, ciclo, árbol]
     Sea \( G = (V, E) \) un grafo.
@@ -262,7 +61,7 @@ Esta sección es de preliminares. Nada de lo que sigue es profundo, pero convien
 
 Para el teorema vamos a necesitar algunos hechos básicos sobre árboles. Aunque son conocidos, no nos cuesta nada demostrarlos.
 
-\begin{lemma}[Propiedades básicas de los árboles]\label{lema:arboles}
+\begin{lema}[Propiedades básicas de los árboles]\label{lema:arboles}
     Sea \( T \) un árbol con \( n \geq 2 \) vértices.
     \begin{enumerate}[label=(\alph*)]
         \item \( T \) tiene al menos dos hojas.
@@ -270,7 +69,7 @@ Para el teorema vamos a necesitar algunos hechos básicos sobre árboles. Aunque
         \item \( T \) tiene exactamente \( n - 1 \) aristas.
         \item Todo grafo conexo con \( n \) vértices y \( n - 1 \) aristas es un árbol.
     \end{enumerate}
-\end{lemma}
+\end{lema}
 \begin{proof}
     \begin{enumerate}[label=(\alph*)]
         \item Sea \( P = v_0 v_1 \cdots v_k \) un camino de longitud máxima en \( T \); como \( T \) es conexo y \( n \geq 2 \), \( k \geq 1 \). Un vecino de \( v_0 \) fuera de \( P \) permitiría extender \( P \), y un vecino de \( v_0 \) en \( P \) distinto de \( v_1 \) produciría un ciclo. Luego \( \deg(v_0) = 1 \), y análogamente \( \deg(v_k) = 1 \). Así, \( v_0 \neq v_k \) son dos hojas.
@@ -289,10 +88,20 @@ Para el teorema vamos a necesitar algunos hechos básicos sobre árboles. Aunque
 
 En otras palabras: para un conjunto de \( n - 1 \) aristas, ``ser árbol generador'' es lo mismo que ``ser conexo'', y no hay una tercera opción.
 
-\subsection{Matrices asociadas a un grafo}
+\subsubsection{Matrices asociadas a un grafo}
+
+Sea \( G = (V, E) \) un grafo con \( V = \{1, \ldots, n\} \).
+
+\begin{definicion}[Matriz de adyacencia]
+    La \textbf{Matriz de adyacencia} \( A \) de \( G \) es la matriz \( A \in \R^{n \times n} \) con \( A_{uv} = 1 \) si \( uv \in E \) y \( A_{uv} = 0 \) en otro caso.
+\end{definicion}
+
+\begin{definicion}[Matriz de grados]
+    La \textbf{Matriz de grados} \( D \) de \( G \) es la matriz diagonal \( D = \operatorname{diag}\big(\deg(1), \ldots, \deg(n)\big) \).
+\end{definicion}
 
 \begin{definicion}[Matriz laplaciana]
-    Sea \( G \) un grafo con \( V = \{1, \ldots, n\} \). La \textbf{matriz de adyacencia} es la matriz \( A \in \R^{n \times n} \) con \( A_{uv} = 1 \) si \( uv \in E \) y \( A_{uv} = 0 \) en otro caso. La \textbf{matriz de grados} es la matriz diagonal \( D = \operatorname{diag}\big(\deg(1), \ldots, \deg(n)\big) \). La \textbf{matriz laplaciana} de \( G \) es
+    La \textbf{matriz laplaciana} de \( G \) es
     \[
         L = D - A.
     \]
@@ -301,8 +110,12 @@ En otras palabras: para un conjunto de \( n - 1 \) aristas, ``ser árbol generad
 
 Concretamente, \( L_{uu} = \deg(u) \), \( L_{uv} = -1 \) si \( uv \in E \) y \( L_{uv} = 0 \) en otro caso. Observar que cada fila de \( L \) suma cero, es decir, \( L \mathbf{1} = 0 \).
 
+\begin{definicion}[Orientación]
+    Una \textbf{orientación} de \( G \) es una elección, para cada arista, de uno de sus extremos como \emph{origen} y del otro como \emph{destino}.
+\end{definicion}
+
 \begin{definicion}[Matriz de incidencia orientada]\label{def:incidencia}
-    Una \textbf{orientación} de \( G \) es una elección, para cada arista, de uno de sus extremos como \emph{origen} y del otro como \emph{destino}. Dada una orientación, la \textbf{matriz de incidencia} \( B \in \R^{n \times m} \) (con filas indexadas por los vértices y columnas por las aristas) tiene entradas
+    Dada una orientación, la \textbf{matriz de incidencia} \( B \in \R^{n \times m} \) (con filas indexadas por los vértices y columnas por las aristas) tiene entradas
     \[
         B_{v,e} = \begin{cases}
             +1 & \text{si } v \text{ es el origen de } e,  \\
@@ -315,9 +128,9 @@ Concretamente, \( L_{uu} = \deg(u) \), \( L_{uv} = -1 \) si \( uv \in E \) y \( 
 
 Cada columna de \( B \) tiene exactamente una entrada \( +1 \), una entrada \( -1 \) y el resto ceros. La orientación es completamente arbitraria: la usamos como andamio y al final desaparece.
 
-\begin{lemma}[Factorización de la laplaciana]\label{lema:LBBt}
+\begin{lema}[Factorización de la laplaciana]\label{lema:LBBt}
     Para cualquier orientación de \( G \), vale \( L = B B^{T} \). En consecuencia, para todo \( r \in V \) vale \( L(r) = B_r B_r^{T} \).
-\end{lemma}
+\end{lema}
 \begin{proof}
     Para \( u, v \in V \),
     \[
@@ -328,7 +141,7 @@ Cada columna de \( B \) tiene exactamente una entrada \( +1 \), una entrada \( -
     Para la segunda afirmación, las entradas de \( B_r B_r^{T} \) son las mismas sumas \( \sum_{e} B_{u,e}B_{v,e} \), pero con \( u, v \neq r \); estas son exactamente las entradas de \( L(r) \).
 \end{proof}
 
-\subsection{La fórmula de Cauchy--Binet}
+\subsubsection{La fórmula de Cauchy--Binet}
 
 Para una matriz \( M \in \R^{k \times m} \) y un subconjunto \( S \subseteq \{1, \ldots, m\} \) con \( \abs{S} = k \), notamos \( \colS{M}{S} \in \R^{k \times k} \) a la submatriz formada por las columnas de \( M \) con índice en \( S \) (en orden creciente).
 Análogamente, para \( N \in \R^{m \times k} \), \( \filS{N}{S} \in \R^{k \times k} \) es la submatriz formada por las filas de \( N \) con índice en \( S \). Observar que \( \filS{M^{T}}{S} = {\big( \colS{M}{S} \big)}^{T} \).
@@ -346,9 +159,9 @@ Análogamente, para \( N \in \R^{m \times k} \), \( \filS{N}{S} \in \R^{k \times
 
 \newpage
 % =====================================================================
-\section{La demostración}\label{sec:demo}
+\subsection{La demostración}\label{sec:demo}
 
-\subsection{La idea}
+\subsubsection{La idea}
 
 Antes de meternos en las cuentas conviene saber para dónde vamos. La demostración es de naturaleza algebraica y consiste en ``traducir'' el conteo de árboles a una suma de cuadrados:
 \begin{enumerate}[label=\arabic*.]
@@ -370,11 +183,11 @@ La Figura~\ref{fig:idea} resume el esquema.
     \caption{Esquema de la demostración: ambos miembros de \( \tau(G) = \det L(r) \) se comparan con una suma sobre subconjuntos de \( n - 1 \) aristas.}\label{fig:idea}
 \end{figure}
 
-\subsection{Los menores maximales de la matriz de incidencia}
+\subsubsection{Los menores maximales de la matriz de incidencia}
 
 Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que \( B_r \) tiene \( n - 1 \) filas, de modo que para \( S \subseteq E \) con \( \abs{S} = n - 1 \), \( \colS{B_r}{S} \) es una matriz cuadrada de tamaño \( n - 1 \).
 
-\begin{lemma}[Unimodularidad]\label{lema:unimod}
+\begin{lema}[Unimodularidad]\label{lema:unimod}
     Sea \( G \) un grafo con \( n \geq 2 \) vértices y sea \( S \subseteq E \) con \( \abs{S} = n - 1 \). Entonces
     \[
         \det \colS{B_r}{S} = \begin{cases}
@@ -382,7 +195,7 @@ Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que 
             0     & \text{en otro caso.}
         \end{cases}
     \]
-\end{lemma}
+\end{lema}
 \begin{proof}
     \textbf{Caso 1: \( S \) no es un árbol generador.} Por el Corolario~\ref{cor:subconjuntos}, \( (V, S) \) no es conexo, así que tiene al menos dos componentes conexas y alguna de ellas, digamos \( C \subseteq V \), no contiene a \( r \).
     Veamos que la suma de las filas de \( \colS{B_r}{S} \) indexadas por los vértices de \( C \) (que existen en \( B_r \) porque \( r \notin C \)) es nula.
@@ -429,9 +242,9 @@ Observemos que la demostración nunca usa la orientación más allá de la colum
 
 \newpage
 % =====================================================================
-\section{Ejemplos y consecuencias}\label{sec:consecuencias}
+\subsection{Ejemplos y consecuencias}\label{sec:consecuencias}
 
-\subsection{Un ejemplo a mano}
+\subsubsection{Un ejemplo a mano}
 
 Para ver las piezas funcionando juntas, calculemos todo en un grafo chico.
 
@@ -492,7 +305,7 @@ Para ver las piezas funcionando juntas, calculemos todo en un grafo chico.
     mientras que para \( S = \{e_1, e_2, e_3\} \), que no es árbol (el vértice \( 4 \) queda aislado), la suma de las tres filas es nula y el determinante es \( 0 \).
 \end{ejemplo}
 
-\subsection{La fórmula de Cayley}
+\subsubsection{La fórmula de Cayley}
 
 El ejemplo más famoso de aplicación es el conteo de árboles con vértices etiquetados.
 
@@ -511,7 +324,7 @@ El ejemplo más famoso de aplicación es el conteo de árboles con vértices eti
 
 Es notable que el Teorema~\ref{teo:kirchhoff} permita obtener la fórmula de Cayley con tan poco trabajo; la demostración clásica de Prüfer, por ejemplo, es de naturaleza muy distinta (biyectiva, en lugar de algebraica).
 
-\subsection{Otro ejemplo: la rueda}
+\subsubsection{Otro ejemplo: la rueda}
 
 \begin{ejemplo}[La rueda de cinco vértices]
     Sea \( G \) el grafo formado por un vértice central \( v \) adyacente a los cuatro vértices \( u_1, u_2, u_3, u_4 \) de un ciclo \( u_1u_2u_3u_4u_1 \) (Figura~\ref{fig:rueda}).
@@ -546,14 +359,3 @@ Es notable que el Teorema~\ref{teo:kirchhoff} permita obtener la fórmula de Cay
 \end{ejemplo}
 
 \newpage
-% --- BIBLIOGRAFÍA ---
-\renewcommand{\refname}{Referencias Bibliográficas}
-\addcontentsline{toc}{section}{Referencias Bibliográficas}
-
-\begin{thebibliography}{99}
-    \bibitem{cayley} Cayley, A. (1889). A theorem on trees. \textit{Quarterly Journal of Pure and Applied Mathematics}, 23, 376--378.
-    \bibitem{kirchhoff} Kirchhoff, G. (1847). Über die Auflösung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Ströme geführt wird. \textit{Annalen der Physik und Chemie}, 72, 497--508.
-    \bibitem{west} West, D. B. (2001). \textit{Introduction to Graph Theory} (2nd ed.). Prentice Hall. [Sección 2.2: Matrix Tree Theorem]
-\end{thebibliography}
-
-\end{document}
