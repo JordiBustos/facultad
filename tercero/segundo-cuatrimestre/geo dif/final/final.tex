@@ -215,8 +215,7 @@
 
 Cuenta la leyenda (la versión que se suele citar es la de Virgilio, en el canto I de la \textit{Eneida}) que la reina Dido, huyendo de Tiro, llegó a las costas del norte de África y negoció con los pobladores locales
 tanta tierra como pudiera rodearse con la piel de un toro. Dido, que sabía bastante más de geometría que sus interlocutores, cortó la piel en tiras finísimas, las empalmó y con la soga resultante delimitó un
-terreno de la mayor extensión posible. Ahí se fundó Cartago. (En algunas versiones la costa hace de borde, y eso cambia el problema: la forma óptima pasa a ser una semicircunferencia.
-Acá nos quedamos con curvas cerradas.) Sacándole el ropaje histórico, la pregunta es esta:
+terreno de la mayor extensión posible. Ahí se fundó Cartago. Sacándole el ropaje histórico, la pregunta es esta:
 \begin{center}
     \textit{entre todas las curvas cerradas simples del plano de longitud dada, ¿cuál encierra la mayor área?}
 \end{center}
@@ -278,8 +277,8 @@ Esta sección es de preliminares. Nada de lo que sigue es profundo, pero convien
     \end{enumerate}
 \end{definicion}
 
-La condición \( \gamma' \neq 0 \) evita que la curva ``frene en seco'' y forme picos: por ejemplo, \( \gamma(t) = (t^2, t^3) \) tiene una cúspide en el origen, y ahí justamente \( \gamma'(0) = 0 \).
-Además es la condición que permite el siguiente truco, que consiste en usar como parámetro la longitud ya recorrida.
+La condición \( \gamma' \neq 0 \) evita que la curva ``frene en seco'' y forme picos e.g.\( \, \gamma(t) = (t^2, t^3) \).
+Además permite el siguiente truco donde usamos como parámetro la longitud ya recorrida.
 
 \begin{proposicion}[Reparametrización por longitud de arco]\label{prop:arco}
     Sea \( \gamma : [a, b] \to \R^2 \) una curva regular y \( L = \ell(\gamma) \). Existe un difeomorfismo \( C^1 \) creciente \( \varphi : [0, L] \to [a, b] \) tal que
@@ -295,7 +294,7 @@ Además es la condición que permite el siguiente truco, que consiste en usar co
     que tiene norma \( 1 \). Finalmente, \( \ell(\alpha) = \int_0^L 1 \, \mathrm{d}s = L \).
 \end{proof}
 
-O sea que, a la hora de probar cosas sobre longitudes y áreas, siempre podemos asumir sin pérdida de generalidad que \( \abs{\alpha'} = 1 \), y eso es lo que vamos a hacer.
+Por lo que siempre podemos asumir s.p.d.g que \( \abs{\alpha'} = 1 \), y eso es lo que vamos a hacer.
 
 \begin{definicion}[Curva cerrada y simple]
     Sea \( \gamma : [a, b] \to \R^2 \) una curva regular.
@@ -344,9 +343,9 @@ Cambiando \( s \) por \( -s \) se invierte la orientación sin alterar la traza 
     \caption{Curva cerrada simple orientada positivamente: el vector normal \( N \) apunta hacia el interior \( \Omega \).}
 \end{figure}
 
-\subsection{El teorema de Green y la fórmula del área}
+\subsection{Chamuyo sobre el teorema de Green}
 
-El Teorema de Green se asume sin demostración, pero conviene ser cuidadosos con el enunciado porque es lo que hace todo el trabajo pesado de la prueba principal: nos deja calcular un área (una integral doble) como una integral sobre el borde (una integral en una variable).
+La demostración se deja como ejercicio para el lector que no haya rendido AM2, pero conviene ser cuidadosos con el enunciado porque es lo que hace todo el trabajo pesado de la prueba: nos deja calcular un área como una integral sobre el borde de la región.
 Antes de enunciarlo fijamos la notación para campos vectoriales en el plano. Recordar que los puntos del plano se escriben \( (X, Y) \), para no confundirlos con las funciones coordenadas \( x(s), y(s) \) de la curva.
 
 \begin{definicion}[Campo vectorial, circulación y rotacional]\label{def:campo}
@@ -354,7 +353,7 @@ Antes de enunciarlo fijamos la notación para campos vectoriales en el plano. Re
     \[
         F : U \to \R^2, \qquad F(X, Y) = \big( P(X, Y), \, Q(X, Y) \big),
     \]
-    donde \( P, Q : U \to \R \) son funciones de clase \( C^1 \) (es decir, tienen derivadas parciales continuas en \( U \)). Geométricamente, \( F \) asigna a cada punto \( (X, Y) \in U \) el vector \( P(X, Y) \, e_1 + Q(X, Y) \, e_2 \), donde \( e_1 = (1, 0) \) y \( e_2 = (0, 1) \):
+    donde \( P, Q : U \to \R \) son funciones de clase \( C^1 \). Geométricamente, \( F \) asigna a cada punto \( (X, Y) \in U \) el vector \( P(X, Y) \, e_1 + Q(X, Y) \, e_2 \), donde \( e_1 = (1, 0) \) y \( e_2 = (0, 1) \):
     \( P \) es la \textbf{componente horizontal} del campo (la que acompaña a \( \mathrm{d}X \)) y \( Q \) es la \textbf{componente vertical} (la que acompaña a \( \mathrm{d}Y \)).
     \begin{itemize}[leftmargin=2em]
         \item Sea \( \alpha = (x, y) : [0, L] \to U \) una curva de clase \( C^1 \); en particular, su traza está contenida en \( U \), de modo que \( P(\alpha(s)) \) y \( Q(\alpha(s)) \) están bien definidos. La \textbf{circulación} de \( F \) a lo largo de \( \alpha \) es
@@ -366,7 +365,7 @@ Antes de enunciarlo fijamos la notación para campos vectoriales en el plano. Re
               \[
                   \operatorname{rot} F = \frac{\partial Q}{\partial X} - \frac{\partial P}{\partial Y} : U \to \R,
               \]
-              que mide la tendencia local del campo a girar alrededor de cada punto: cuánto varía la componente vertical al avanzar en la dirección horizontal, menos cuánto varía la componente horizontal al avanzar en la dirección vertical.
+              que mide la tendencia local del campo a girar alrededor de cada punto.
     \end{itemize}
 \end{definicion}
 
@@ -497,34 +496,35 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
 
     \textbf{Paso 1: elección de las rectas.}
     La función \( x \) es continua y periódica, así que alcanza su mínimo y su máximo. Y \textbf{no} es constante: de lo contrario \( x' \equiv 0 \), luego \( \abs{y'} = 1 \) y, por continuidad, \( y' \equiv 1 \) o \( y' \equiv -1 \), con lo que \( y \) sería estrictamente monótona,
-    contradiciendo la periodicidad. Trasladando horizontalmente la curva y cambiando el punto inicial (Observación~\ref{obs:invariancia}), podemos suponer que
+    contradiciendo la periodicidad. Sean entonces \( m = \min_{s} x(s) < M = \max_{s} x(s) \). Hacemos dos normalizaciones:
+    \begin{itemize}[leftmargin=2em]
+        \item \emph{Punto inicial.} Sea \( s_0 \) con \( x(s_0) = m \). Reemplazamos \( \alpha(s) \) por \( \alpha(s + s_0) \) (Observación~\ref{obs:invariancia}); la curva es la misma, pero ahora \( x(0) = m \).
+        \item \emph{Traslación.} Reemplazamos \( (x, y) \) por \( (x - \tfrac{m+M}{2}, \, y) \), o sea, movemos la curva horizontalmente de modo que el punto medio de \( [m, M] \) quede en \( 0 \). El nuevo mínimo es \( m - \tfrac{m+M}{2} = -\tfrac{M-m}{2} \) y el nuevo máximo es \( \tfrac{M-m}{2} \). Llamando \( r = \tfrac{M-m}{2} > 0 \), resulta que
+    \end{itemize}
     \[
-        x(0) = \min x = -r, \qquad x(s_1) = \max x = r, \qquad \text{con } r > 0 \text{ y } 0 < s_1 < L.
+        x(0) = \min x = -r, \qquad x(s_1) = \max x = r, \qquad \text{con } 0 < s_1 < L.
     \]
-    Las rectas verticales \( x = -r \) y \( x = r \) son tangentes a la curva (en un extremo de \( x \) se tiene \( x' = 0 \), es decir, la tangente es vertical) y la dejan entre ellas (Figura~\ref{fig:schmidt}).
+    (Trasladar no cambia ni \( L \), ni \( A \), ni \( \alpha' \).) Las rectas verticales \( x = -r \) y \( x = r \) son las que pasan por el punto más a la izquierda y por el más a la derecha de la curva, así que la curva queda entre ellas y las toca (Figura~\ref{fig:schmidt}). Son tangentes porque \( x \) es derivable y tiene un extremo en \( s = s_1 \) (y en \( s = 0 \), usando la extensión periódica), de modo que \( x'(s_1) = 0 \). Como \( \abs{\alpha'} = 1 \), esto fuerza \( \alpha'(s_1) = (0, \pm 1) \): el vector tangente es vertical, y la recta tangente por \( \alpha(s_1) = (r, y(s_1)) \) es justamente \( x = r \). Lo mismo vale en \( s = 0 \) para \( x = -r \).
 
     \textbf{Paso 2: la circunferencia asociada.}
     Definimos \( \bar y : [0, L] \to \R \) por
     \[
         \bar y(s) = \begin{cases}
-            -\sqrt{r^2 - x(s)^2} & \text{si } 0 \leq s \leq s_1, \\
-            +\sqrt{r^2 - x(s)^2} & \text{si } s_1 \leq s \leq L.
+            -\sqrt{r^2 - {x(s)}^2} & \text{si } 0 \leq s \leq s_1, \\
+            +\sqrt{r^2 - {x(s)}^2} & \text{si } s_1 \leq s \leq L.
         \end{cases}
     \]
     Geométricamente, \( \bar y(s) \) es la altura de la circunferencia sobre la abscisa \( x(s) \): se toma el semicírculo de abajo mientras \( s \in [0, s_1] \) y el de arriba después.
-    Está bien definida y es continua porque \( \abs{x} \leq r \) y \( \sqrt{r^2 - x(s_1)^2} = 0 \). Además, \( x(s)^2 + \bar y(s)^2 = r^2 \) para todo \( s \): el punto \( (x(s), \bar y(s)) \) recorre la circunferencia de radio \( r \).
+    Está bien definida y es continua porque \( \abs{x} \leq r \) y \( \sqrt{r^2 - {x(s_1)}^2} = 0 \). Además, \( {x(s)}^2 + \bar {y(s)}^2 = r^2 \) para todo \( s \): el punto \( (x(s), \bar y(s)) \) recorre la circunferencia de radio \( r \).
     Afirmamos que
     \[
         -\int_0^L \bar y(s) \, x'(s) \, \mathrm{d}s = \pi r^2.
     \]
-    En efecto, sea \( G(u) = \int_{-r}^{u} \sqrt{r^2 - v^2} \, \mathrm{d}v \), que cumple \( G(-r) = 0 \) y \( G(r) = \frac{\pi r^2}{2} \) (área del semidisco). Por la regla de la cadena,
-    \( \frac{\mathrm{d}}{\mathrm{d}s} G(x(s)) = \sqrt{r^2 - x(s)^2} \, x'(s) \) (observar que \( \bar y \) no es derivable respecto de \( s \) donde \( x(s) = \pm r \), pues allí la circunferencia tiene tangente vertical; pero esto no afecta la cuenta: por el teorema fundamental del cálculo, \( G \) es derivable con \( G'(u) = \sqrt{r^2 - u^2} \), que es continua en todo el cerrado \( [-r, r] \), incluidos los extremos donde vale \( 0 \). Luego \( G \in C^1([-r, r]) \) y, como \( x \) es \( C^1 \) con valores en \( [-r, r] \), la regla de la cadena aplica sin restricciones en todo \( [0, L] \)), de modo que
+    En efecto, como \( x \) es \( C^1 \) y \( \sqrt{r^2 - u^2} \) es continua en \( [-r, r] \), vale el cambio de variables \( u = x(s) \), y usando \( x(0) = x(L) = -r \), \( x(s_1) = r \):
     \begin{align*}
-        -\int_0^L \bar y \, x' \, \mathrm{d}s & = \int_0^{s_1} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s - \int_{s_1}^{L} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s \\
-                                              & = \big( G(x(s_1)) - G(x(0)) \big) - \big( G(x(L)) - G(x(s_1)) \big)                                         \\
-                                              & = \frac{\pi r^2}{2} - \left( 0 - \frac{\pi r^2}{2} \right) = \pi r^2,
+        -\int_0^L \bar y \, x' \, \mathrm{d}s & = \int_0^{s_1} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s - \int_{s_1}^{L} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s                           \\
+                                              & = \int_{-r}^{r} \sqrt{r^2 - u^2} \, \mathrm{d}u - \int_{r}^{-r} \sqrt{r^2 - u^2} \, \mathrm{d}u = 2 \cdot \frac{\pi r^2}{2} = \pi r^2
     \end{align*}
-    donde usamos \( x(0) = x(L) = -r \) y \( x(s_1) = r \). Observar que esto no es otra cosa que la fórmula del área \( -\int \bar y \, \mathrm{d}x \) aplicada al círculo, pero verificada a mano (sin pasar por Green).
 
     \textbf{Paso 3: la desigualdad.}
     Acá viene la idea central. Por el Corolario~\ref{cor:area}, \( A = \int_0^L x \, y' \, \mathrm{d}s \). Sumando con el Paso 2, los dos integrandos se combinan en un producto escalar:
@@ -564,15 +564,6 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
     Es decir, \( \alpha(s) = (x_0, y_0) + r \big( \cos(s/r + \varphi), \sin(s/r + \varphi) \big) \) para alguna constante \( \varphi \): \( \alpha \) es una circunferencia de centro \( (x_0, y_0) \) y radio \( r \), recorrida en sentido antihorario.
     La recíproca ya se verificó en la introducción, y con esto queda todo demostrado.
 \end{proof}
-
-\subsection{Una lectura en términos de curvatura}
-
-Para los que vienen del curso, hay una forma muy linda de leer la condición de igualdad.
-
-\begin{observacion}
-    La condición de igualdad \( \alpha - (x_0, y_0) = r (y', -x') = -r N \) se puede leer así: \( \alpha(s) + r N(s) \) es constante, es decir, el centro de curvatura es fijo y la curvatura vale \( 1/r \). En efecto, con las fórmulas de Frenet planas
-    \( T' = \kappa N \), \( N' = -\kappa T \), se tiene \( \big( \alpha + r N \big)' = (1 - r \kappa) T \), que se anula si y solo si \( \kappa = 1/r \). Esto conecta el resultado con la caracterización de las circunferencias como las únicas curvas planas de curvatura constante no nula.
-\end{observacion}
 
 \newpage
 % =====================================================================
