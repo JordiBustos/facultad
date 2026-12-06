@@ -1,8 +1,16 @@
-\begin{ejercicio}{1}
-    Dar un contraejemplo de la siguiente afirmación, agregar una hipótesis para que se vuelva cierta y dar una prueba de esta versión corregida: si \( e \) es una arista de corte de \( G \), entonces al menos un extremo de \( e \) es vértice de corte del grafo.
-\end{ejercicio}
-\begin{proof}
+\begin{definition}
+    Sea \( G \) un grafo. Un \textbf{vértice de corte} de \( G \) es un vértice \( v \) tal que \( G - v \) tiene más componentes conexas que \( G \). Una \textbf{arista de corte} (o puente) de \( G \) es una arista \( e \) tal que \( G - e \) tiene más componentes conexas que \( G \).
+\end{definition}
 
+\begin{ejercicioEntregar}{1}
+    Dar un contraejemplo de la siguiente afirmación, agregar una hipótesis para que se vuelva cierta y dar una prueba de esta versión corregida: si \( e \) es una arista de corte de \( G \), entonces al menos un extremo de \( e \) es vértice de corte del grafo.
+\end{ejercicioEntregar}
+\begin{proof}
+    Como contraejemplo, sea \( G = K_2 \) con arista \( e \): \( G - e \) tiene dos componentes y \( G \) una, así que \( e \) es de corte, pero \( G - v \) es un único vértice (conexo) para cada extremo \( v \), y ninguno es vértice de corte.
+
+    La afirmación es cierta si además \textbf{\( G \) es conexo y \( |V(G)| \ge 3 \)}. En efecto, sea \( e = xy \) una arista de corte. Como \( G \) es conexo y quitar una arista separa en a lo sumo dos componentes, \( G - e \) tiene exactamente dos componentes \( C_x \ni x \) y \( C_y \ni y \). Como \( |V(G)| \ge 3 \), una de ellas, digamos \( C_x \), tiene un vértice \( z \neq x \).
+
+    Si hubiera un \( zy \)-camino en \( G - x \), no usaría a \( x \) y por lo tanto tampoco a \( e \), con lo que sería un \( zy \)-camino en \( G - e \), absurdo pues \( z \in C_x \) e \( y \in C_y \). Luego \( G - x \) es disconexo y \( x \) es vértice de corte.
 \end{proof}
 
 \vspace{0.5cm}
@@ -11,16 +19,34 @@
     Sea \( G \) un grafo no completo de \( n \) vértices. Para \( k < n \), probar que si \( G \) no es \( k \)-conexo entonces \( G \) posee un conjunto separador de tamaño igual a \( k-1 \).
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{3}
-    Probar que la diferencia simétrica de dos cortes por aristas de un grafo \( G \) es también un corte.
-\end{ejercicio}
-\begin{proof}
+\begin{definition}
+    Dado un grafo \( G = (V, E) \) y \( S \subseteq V \), llamamos \( \overline{S} = V \setminus S \) y \( [S, \overline{S}] \) al conjunto de aristas de \( G \) con un extremo en \( S \) y el otro en \( \overline{S} \). Un \textbf{corte por aristas} de \( G \) es un conjunto de aristas de la forma \( [S, \overline{S}] \) para algún \( S \subseteq V \) (si \( S = \emptyset \) o \( S = V \) se obtiene el corte vacío).
+\end{definition}
 
+\begin{definition}
+    La \textbf{diferencia simétrica} de dos conjuntos \( A \) y \( B \) es \( A \triangle B = (A \setminus B) \cup (B \setminus A) \).
+\end{definition}
+
+\begin{ejercicioEntregar}{3}
+    Probar que la diferencia simétrica de dos cortes por aristas de un grafo \( G \) es también un corte.
+\end{ejercicioEntregar}
+\begin{proof}
+    Sean \( [S, \overline{S}] \) y \( [W, \overline{W}] \) cortes por aristas de \( G \), con \( S, W \subseteq V(G) \). Para cada \( X \subseteq V(G) \), sea \( \chi_X : V(G) \to \mathbb{Z}_2 \) su función indicadora. Una arista \( uv \) pertenece a \( [X, \overline{X}] \) si y sólo si exactamente uno de sus extremos está en \( X \), es decir, si y sólo si \( \chi_X(u) + \chi_X(v) = 1 \) en \( \mathbb{Z}_2 \).
+
+    Además, como un vértice pertenece a \( S \triangle W \) si y sólo si pertenece exactamente a uno de \( S \) o \( W \), se cumple \( \chi_{S \triangle W} = \chi_S + \chi_W \) en \( \mathbb{Z}_2 \). Análogamente, una arista \( uv \) pertenece a \( [S, \overline{S}] \triangle [W, \overline{W}] \) si y sólo si satisface exactamente una de las dos condiciones \( \chi_S(u) + \chi_S(v) = 1 \) o \( \chi_W(u) + \chi_W(v) = 1 \), lo que en \( \mathbb{Z}_2 \) equivale a que su suma sea \( 1 \). Así, para toda arista \( uv \in E(G) \) se tiene:
+    \begin{align*}
+        uv \in [S, \overline{S}] \triangle [W, \overline{W}]
+         & \iff \bigl(\chi_S(u) + \chi_S(v)\bigr) + \bigl(\chi_W(u) + \chi_W(v)\bigr) = 1 \\
+         & \iff \bigl(\chi_S(u) + \chi_W(u)\bigr) + \bigl(\chi_S(v) + \chi_W(v)\bigr) = 1 \\
+         & \iff \chi_{S \triangle W}(u) + \chi_{S \triangle W}(v) = 1                     \\
+         & \iff uv \in [S \triangle W, \overline{S \triangle W}].
+    \end{align*}
+    Dado que \( S \triangle W \subseteq V(G) \), concluimos que \( [S, \overline{S}] \triangle [W, \overline{W}] = [S \triangle W, \overline{S \triangle W}] \) es un corte por aristas de \( G \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -29,7 +55,7 @@
     Sea \( F \) un conjunto de aristas de un grafo \( G \). Probar que \( F \) es un corte si y sólo si posee una cantidad par de aristas de todo ciclo del grafo.
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
@@ -41,40 +67,64 @@
     \end{center}
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
 \begin{ejercicio}{6}
     Hallar un grafo simple 3-regular \( G \) tal que
-    \( \text{a)} \ \kappa(G) = 1 \),
-    \( \text{b)} \ \kappa(G) = 2 \),
-    \( \text{c)} \ \kappa(G) = 3 \),
-    \( \text{d)} \ \kappa'(G) = 1 \),
-    \( \text{e)} \ \kappa'(G) = 2 \),
-    \( \text{f)} \ \kappa'(G) = 3 \).
+    \begin{enumerate}
+        \item \( \kappa(G) = 1 \),
+        \item \( \kappa(G) = 2 \),
+        \item \( \kappa(G) = 3 \),
+        \item \( \kappa'(G) = 1 \),
+        \item \( \kappa'(G) = 2 \),
+        \item \( \kappa'(G) = 3 \).
+    \end{enumerate}
+
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{7}
+\begin{definition}
+    Un \textbf{conjunto separador} (o corte por vértices) de \( G \) es un conjunto \( S \subseteq V(G) \) tal que \( G - S \) es disconexo. La \textbf{conectividad} \( \kappa(G) \) es el mínimo tamaño de un conjunto \( S \) tal que \( G - S \) es disconexo o tiene un único vértice; en particular \( \kappa(K_n) = n - 1 \). Se dice que \( G \) es \( k \)-conexo si \( \kappa(G) \ge k \).
+\end{definition}
+
+\begin{definition}
+    La \textbf{arista-conectividad} \( \kappa'(G) \) es el mínimo tamaño de un conjunto \( F \subseteq E(G) \) tal que \( G - F \) es disconexo. Se dice que \( G \) es \( k \)-arista-conexo si \( \kappa'(G) \ge k \). Además, \( \Delta(G) \) denota el grado máximo de \( G \).
+\end{definition}
+
+Recordemos la desigualdad de Whitney, que establece que para todo grafo simple \( G \) se cumple
+\[
+    \kappa(G) \le \kappa'(G) \le \delta(G) \le \Delta(G).
+\]
+
+\begin{ejercicioEntregar}{7}
     Probar que \( \kappa(G) = \kappa'(G) \) para todo grafo simple \( G \) tal que \( \Delta(G) \le 3 \).
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
+    Por Whitney, \( \kappa(G) \le \kappa'(G) \); probemos \( \kappa'(G) \le \kappa(G) \).
 
+    Si \( G \) es completo, \( \kappa(G) = \delta(G) = |V(G)| - 1 \), y por Whitney \( \kappa'(G) = \kappa(G) \). Si \( G \) es disconexo, \( \kappa(G) = \kappa'(G) = 0 \). Supongamos entonces \( G \) conexo y no completo, y sea \( S \) un conjunto separador con \( |S| = \kappa(G) \). Sean \( H \) una componente de \( G - S \) y \( H' \ne H \) otra. Por minimalidad de \( S \), todo \( s \in S \) tiene al menos un vecino en cada componente de \( G - S \) (si no, \( S \setminus \{s\} \) seguiría separando).
+
+    Sean \( S_1 = \{ s \in S : s \text{ tiene exactamente un vecino en } H \} \) y \( S_2 = S \setminus S_1 \). Si \( s \in S_2 \), tiene al menos \( 2 \) vecinos en \( H \) y al menos \( 1 \) en cada otra componente, y como \( d(s) \le 3 \), tiene exactamente \( 2 \) vecinos en \( H \), exactamente \( 1 \) en la única otra componente \( H' \) y ninguno en \( S \).
+
+    Sea \( X = V(H) \cup S_2 \). Las aristas de \( [X, \overline{X}] \) son exactamente: una por cada \( s \in S_1 \) (su única arista a \( H \); los vecinos de \( H \) fuera de \( H \) están en \( S \), y \( S_2 \subseteq X \)) y una por cada \( s \in S_2 \) (su arista a \( H' \)). Así \( |[X, \overline{X}]| = |S_1| + |S_2| = \kappa(G) \), con \( X \ne \emptyset \) y \( V(H') \subseteq \overline{X} \). Luego \( \kappa'(G) \le \kappa(G) \).
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{8}
+\begin{ejercicioEntregar}{8}
     Sea \( G \) un grafo conexo tal que, para toda arista \( e \) de \( G \), existen dos ciclos \( C_1 \) y \( C_2 \) en \( G \) que contienen a \( e \) y esta es la única arista en común de ellos. Probar que \( G \) es 3-arista conexo.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
+    Sea \( F \subseteq E(G) \) con \( |F| \le 2 \); probemos que \( G - F \) es conexo. Sea \( e = uv \in F \) y sean \( C_1, C_2 \) ciclos con \( E(C_1) \cap E(C_2) = \{e\} \). Como \( F \setminus \{e\} \) tiene a lo sumo una arista, \emph{no} puede estar en ambos ciclos, así que algún \( C_i \) cumple \( E(C_i) \cap F = \{e\} \). Entonces \( C_i - e \) es un \( uv \)-camino en \( G - F \).
 
+    Ahora, dados \( x, y \in V(G) \), tomemos un \( xy \)-camino en \( G \) (que es conexo) y reemplacemos cada arista \( uv \) del camino que esté en \( F \) por el \( uv \)-camino de \( G - F \) hallado arriba. Se obtiene un \( xy \)-recorrido en \( G - F \), así que \( G - F \) es conexo. Por lo tanto \( \kappa'(G) \ge 3 \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -83,7 +133,7 @@
     Probar que un grafo conexo es \( k \)-arista-conexo si y sólo si cada uno de sus bloques es \( k \)-arista conexo.
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
@@ -92,16 +142,26 @@
     Sea \( G \) un grafo conexo con al menos tres vértices, y sea \( G' \) el grafo obtenido de él agregando las aristas de la forma \( xy \), con \( d_G(x,y) = 2 \). Probar que \( G' \) es 2-conexo.
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{11}
-    Probar o dar un contraejemplo: si \( P \) es un \( uv \)-camino en un grafo 2-conexo \( G \), entonces existe un \( uv \)-camino \( Q \) que es internamente disjunto con \( P \).
-\end{ejercicio}
-\begin{proof}
+\begin{definition}
+    Un \( uv \)-\textbf{camino} es un camino de \( G \) con extremos \( u \) y \( v \). Sus \textbf{vértices internos} son todos los vértices del camino salvo \( u \) y \( v \). Dos \( uv \)-caminos son \textbf{internamente disjuntos} si no comparten vértices internos.
+\end{definition}
 
+\begin{definition}
+    Un grafo \( G \) es \textbf{2-conexo} si tiene al menos 3 vértices, es conexo y no tiene vértices de corte (equivalentemente, \( \kappa(G) \ge 2 \)).
+\end{definition}
+
+\begin{ejercicioEntregar}{11}
+    Probar o dar un contraejemplo: si \( P \) es un \( uv \)-camino en un grafo 2-conexo \( G \), entonces existe un \( uv \)-camino \( Q \) que es internamente disjunto con \( P \).
+\end{ejercicioEntregar}
+\begin{proof}[Contraejemplo]
+    La afirmación es falsa. Sea \( G \) con \( V(G) = \{u, v, x, y\} \) y \( E(G) = \{ux, uy, vx, vy, xy\} \) (\( K_4 \) sin la arista \( uv \)). Es 2-conexo: tiene 4 vértices y \( G - w \) es conexo para todo \( w \) (es \( K_3 \) o un camino de largo \( 2 \)).
+
+    Sea \( P = uxyv \). Un \( uv \)-camino \( Q \) internamente disjunto con \( P \) tendría sus vértices en \( V(G) \setminus \{x, y\} = \{u, v\} \), es decir, sería la arista \( uv \), que no está en \( G \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -110,7 +170,7 @@
     Probar que un grafo \( G \) con al menos cuatro vértices es 2-conexo si y sólo si, para todo par \( X, Y \) de conjuntos disjuntos de al menos dos vértices, existen dos caminos \( P_1 \) y \( P_2 \) disjuntos (tampoco pueden compartir extremos) con un extremo en \( X \), el otro en \( Y \) y todo vértice interno fuera de estos conjuntos.
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}
 
 \vspace{0.5cm}
@@ -122,5 +182,5 @@
     \end{center}
 \end{ejercicio}
 \begin{proof}
-
+    TODO.
 \end{proof}

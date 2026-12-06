@@ -11,7 +11,7 @@
 \vspace{0.5cm}
 
 \begin{ejercicio}{2}
-    Dados conjuntos finitos \( S_1, \dots, S_m \), se define el grafo \( G \) cuyo conjunto de vértices es \( S_1 \times \dots \times S_m \), siendo dos elementos adyacentes si y sólo si no coinciden en ninguna coordenada. Hallar el número cromático de \( G \).
+    Dados conjuntos finitos \( S_1, \dots, S_m \), se define el grafo \( G \) cuyo conjunto de vértices es \( S_1 \times \cdots \times S_m \), siendo dos elementos adyacentes si y sólo si no coinciden en ninguna coordenada. Hallar el número cromático de \( G \).
 \end{ejercicio}
 \begin{proof}
 
@@ -28,18 +28,30 @@
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{4}
+\begin{definition}
+    Un \( k \)-\textbf{coloreo} (propio) de \( G \) es una función \( c : V(G) \to \{1, \dots, k\} \) tal que \( c(u) \ne c(v) \) para toda arista \( uv \). El \textbf{número cromático} \( \chi(G) \) es el mínimo \( k \) para el cual \( G \) admite un \( k \)-coloreo.
+\end{definition}
+
+\begin{definition}
+    El \textbf{grado promedio} de \( G = (V, E) \) es \( a(G) = \dfrac{1}{|V|} \sum_{v \in V} d(v) = \dfrac{2|E|}{|V|} \). Un grafo es \textbf{conexo} si existe un camino entre todo par de vértices.
+\end{definition}
+
+\begin{ejercicioEntregar}{4}
     Probar o mostrar un contraejemplo: si \( G \) es conexo, entonces \( \chi(G) \le 1 + a(G) \), donde \( a(G) \) es el promedio de los grados de los vértices.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
 
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{5}
+\begin{definition}
+    Dado un \( k \)-coloreo \( c \) de \( G \), la \textbf{clase de color} \( i \) es el conjunto \( V_i = c^{-1}(i) \) de los vértices de color \( i \). Cada clase de color es un conjunto independiente (sin aristas entre sus vértices) y \( V(G) = V_1 \cup \dots \cup V_k \). Un coloreo es \textbf{óptimo} si usa \( k = \chi(G) \) colores.
+\end{definition}
+
+\begin{ejercicioEntregar}{5}
     Dado un coloreo óptimo de un grafo, probar que para toda clase de color existe un vértice en ella que es adyacente a al menos un vértice de toda otra clase de color.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
 
 \end{proof}
@@ -97,18 +109,42 @@
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{11}
-    Probar que el polinomio cromático de \( C_n \) es \( (k-1)^n + (-1)^n (k-1) \).
-\end{ejercicio}
+\begin{comment}
+    \begin{definition}
+        El \textbf{polinomio cromático} \( P(G, k) \) es la cantidad de \( k \)-coloreos propios de \( G \) (con colores en \( \{1, \dots, k\} \), no necesariamente todos usados). Es un polinomio en \( k \).
+    \end{definition}
+
+    \begin{proposition}[Recurrencia de borrado-contracción]
+        Si \( e \) es una arista de un grafo simple \( G \), entonces \( P(G, k) = P(G - e, k) - P(G / e, k) \), donde \( G / e \) es el grafo que resulta de contraer \( e \) (identificando sus extremos y eliminando aristas paralelas).
+    \end{proposition}
+
+    \begin{observation}
+        Para el camino \( P_n \) de \( n \) vértices (y, más generalmente, para todo árbol de \( n \) vértices), \( P(P_n, k) = k(k-1)^{n-1} \). El ciclo \( C_n \) es el grafo conexo 2-regular de \( n \) vértices; \( C_n / e \cong C_{n-1} \) para \( n \ge 4 \) y \( C_n - e \cong P_n \).
+    \end{observation}
+\end{comment}
+
+\begin{ejercicioEntregar}{11}
+    Probar que el polinomio cromático de \( C_n \) es \( {(k-1)}^n + {(-1)}^n (k-1) \).
+\end{ejercicioEntregar}
 \begin{proof}
 
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{12}
+\begin{comment}
+    \begin{definition}
+        El \textbf{polinomio cromático} \( P(G, k) \) es la cantidad de \( k \)-coloreos propios de \( G \), es decir, de funciones \( c : V(G) \to \{1, \dots, k\} \) con \( c(u) \ne c(v) \) para toda arista \( uv \). Es un polinomio en \( k \); para un grafo sin aristas de \( n \) vértices, \( P(G, k) = k^n \).
+    \end{definition}
+
+    \begin{observation}
+        Si \( p(k) = \sum_i a_i k^i \) es un polinomio, la suma de sus coeficientes es \( \sum_i a_i = p(1) \).
+    \end{observation}
+\end{comment}
+
+\begin{ejercicioEntregar}{12}
     Probar que la suma de los coeficientes del polinomio cromático de un grafo es \( 0 \), a menos que el grafo no posea aristas.
-\end{ejercicio}
+\end{ejercicioEntregar}
 \begin{proof}
 
 \end{proof}

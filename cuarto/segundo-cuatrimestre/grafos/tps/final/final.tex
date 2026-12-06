@@ -161,8 +161,6 @@ Análogamente, para \( N \in \R^{m \times k} \), \( \filS{N}{S} \in \R^{k \times
 % =====================================================================
 \subsection{La demostración}\label{sec:demo}
 
-\subsubsection{La idea}
-
 Antes de meternos en las cuentas conviene saber para dónde vamos. La demostración es de naturaleza algebraica y consiste en ``traducir'' el conteo de árboles a una suma de cuadrados:
 \begin{enumerate}[label=\arabic*.]
     \item Se fija una orientación de \( G \) y un vértice \( r \). Por el Lema~\ref{lema:LBBt}, \( L(r) = B_r B_r^{T} \).
@@ -182,8 +180,6 @@ La Figura~\ref{fig:idea} resume el esquema.
     \end{tikzpicture}
     \caption{Esquema de la demostración: ambos miembros de \( \tau(G) = \det L(r) \) se comparan con una suma sobre subconjuntos de \( n - 1 \) aristas.}\label{fig:idea}
 \end{figure}
-
-\subsubsection{Los menores maximales de la matriz de incidencia}
 
 Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que \( B_r \) tiene \( n - 1 \) filas, de modo que para \( S \subseteq E \) con \( \abs{S} = n - 1 \), \( \colS{B_r}{S} \) es una matriz cuadrada de tamaño \( n - 1 \).
 
@@ -227,7 +223,7 @@ Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que 
     Por hipótesis inductiva, \( \det M' = \pm 1 \), y por lo tanto \( \det M(T, r) = \pm 1 \).
 \end{proof}
 
-\subsection{La prueba del teorema}
+Ahora sí, demostraremos el Teorema de Kirchhoff haciendo uso de todos los resultados anteriores.
 
 \begin{proof}[Demostración del Teorema~\ref{teo:kirchhoff} (Kirchhoff)]
     Fijemos una orientación arbitraria de \( G \) y un vértice \( r \). Por el Lema~\ref{lema:LBBt}, \( L(r) = B_r B_r^{T} \), con \( B_r \in \R^{(n-1) \times m} \).
