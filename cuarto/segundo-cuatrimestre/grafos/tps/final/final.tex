@@ -193,10 +193,14 @@ Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que 
     \]
 \end{lema}
 \begin{proof}
-    \textbf{Caso 1: \( S \) no es un árbol generador.} Por el Corolario~\ref{cor:subconjuntos}, \( (V, S) \) no es conexo, así que tiene al menos dos componentes conexas y alguna de ellas, digamos \( C \subseteq V \), no contiene a \( r \).
-    Veamos que la suma de las filas de \( \colS{B_r}{S} \) indexadas por los vértices de \( C \) (que existen en \( B_r \) porque \( r \notin C \)) es nula.
-    Sea \( e \in S \). Como \( C \) es una componente conexa de \( (V, S) \), o bien ambos extremos de \( e \) están en \( C \), y entonces contribuyen \( +1 \) y \( -1 \) a la suma en la columna \( e \), o bien ninguno lo está y no contribuyen. En ambos casos la suma en la columna \( e \) es \( 0 \).
-    Como \( C \neq \varnothing \), esto da una combinación lineal no trivial de filas igual a cero, y \( \det \colS{B_r}{S} = 0 \).
+    \textbf{Caso 1: \( S \) no es un árbol generador.} Por el Corolario~\ref{cor:subconjuntos}, \( (V, S) \) no es conexo, así que tiene al menos dos componentes conexas. Como \( r \) pertenece a una sola de ellas, hay otra componente \( C \subseteq V \) con \( r \notin C \). En particular, todos los vértices de \( C \) tienen una fila en \( B_r \).
+
+    La idea es mostrar que \textbf{las filas de \( C \) suman cero}. Para ello miremos, columna por columna, qué aporta cada arista \( e \in S \) a esa suma. Como \( C \) es una componente conexa de \( (V, S) \), ninguna arista de \( S \) tiene un solo extremo en \( C \); por lo tanto, hay dos posibilidades:
+    \begin{itemize}
+        \item \( e \) tiene \emph{ambos} extremos en \( C \): uno es el origen y el otro el destino, así que las filas de \( C \) aportan \( +1 \) y \( -1 \) en la columna \( e \), y la suma da \( 0 \).
+        \item \( e \) tiene \emph{ningún} extremo en \( C \): todas las filas de \( C \) tienen un \( 0 \) en la columna \( e \), y la suma da \( 0 \).
+    \end{itemize}
+    Entonces la suma de las filas de \( \colS{B_r}{S} \) indexadas por \( C \) es el vector nulo. Como \( C \neq \varnothing \), esto es una combinación lineal no trivial de filas que se anula, es decir, las filas son linealmente dependientes y \( \det \colS{B_r}{S} = 0 \).
 
     \textbf{Caso 2: \( S \) es un árbol generador.} Para un árbol orientado \( T \) y un vértice \( r \in V(T) \), sea \( M(T, r) \) la matriz cuyas filas están indexadas por los vértices \( v \in V(T) \setminus \{r\} \) y cuyas columnas lo están por las aristas \( e \in E(T) \), con entradas
     \[
@@ -206,21 +210,31 @@ Fijemos una orientación de \( G \) y un vértice \( r \in V \). Recordemos que 
             0  & \text{si } v \text{ no es extremo de } e.
         \end{cases}
     \]
-    Si \( T \) tiene \( n \) vértices, \( M(T, r) \) es cuadrada de tamaño \( n - 1 \). Como \( \colS{B_r}{S} = M\big((V, S), r\big) \), basta probar, por inducción en \( n \geq 2 \), que
+    Si \( T \) tiene \( n \) vértices, \( T \) tiene \( n - 1 \) aristas (Lema~\ref{lema:arboles} (c)), así que \( M(T, r) \) es cuadrada de tamaño \( n - 1 \). Como \( \colS{B_r}{S} = M\big((V, S), r\big) \), basta probar, por inducción en \( n \geq 2 \), que
     \[
         \det M(T, r) = \pm 1 \quad \text{para todo árbol orientado } T \text{ con } n \text{ vértices y todo } r \in V(T).
     \]
-    (El orden de filas y columnas sólo afecta el signo.)
+    (El orden en que se listen filas y columnas sólo puede cambiar el signo del determinante, así que no afecta lo que queremos probar.)
 
-    \emph{Base (\( n = 2 \)).} \( M(T, r) \) es de tamaño \( 1 \times 1 \) y su única entrada es \( \pm 1 \).
+    \emph{Base (\( n = 2 \)).} \( T \) consiste en una única arista \( e \) con extremos \( r \) y \( v \). Entonces \( M(T, r) \) es la matriz de tamaño \( 1 \times 1 \) cuya única entrada es \( {M(T, r)}_{v, e} = \pm 1 \), según \( e \) salga de \( v \) o llegue a \( v \).
 
-    \emph{Paso inductivo (\( n \geq 3 \)).} Por el Lema~\ref{lema:arboles} (a), \( T \) tiene al menos dos hojas, así que existe una hoja \( \ell \neq r \). Sea \( e \) la única arista incidente a \( \ell \).
-    La fila de \( \ell \) tiene una única entrada no nula, \( {M(T, r)}_{\ell, e} = \pm 1 \). Desarrollando el determinante por esta fila,
+    \emph{Paso inductivo (\( n \geq 3 \)).} Supongamos el resultado cierto para árboles con \( n - 1 \) vértices. Por el Lema~\ref{lema:arboles} (a), \( T \) tiene al menos dos hojas, y como solamente una de ellas puede ser \( r \), existe una hoja \( \ell \neq r \). Así, \( \ell \) tiene una fila en \( M(T, r) \). Sea \( e \) la única arista de \( T \) incidente a \( \ell \).
+
+    \textit{La fila de \( \ell \) tiene una sola entrada no nula.} En efecto, \( {M(T, r)}_{\ell, e} = \pm 1 \) porque \( \ell \) es extremo de \( e \), mientras que para toda otra arista \( e' \neq e \) vale \( {M(T, r)}_{\ell, e'} = 0 \), ya que \( \ell \) no es extremo de \( e' \) (por ser hoja, \( e \) es la única arista incidente a \( \ell \)).
+
+    \textit{Desarrollo de Laplace por la fila de \( \ell \).} El desarrollo del determinante por una fila es una suma con un término por cada columna \( e' \):
     \[
-        \det M(T, r) = \pm \det M',
+        \det M(T, r) = \sum_{e'} {(-1)}^{\,i + j(e')} \, {M(T, r)}_{\ell, e'} \, \det M_{\ell, e'},
     \]
-    donde \( M' \) es la matriz que resulta de eliminar de \( M(T, r) \) la fila \( \ell \) y la columna \( e \). Pero \( M' = M(T - \ell, r) \), pues \( T - \ell \) es un árbol con \( n - 1 \) vértices (Lema~\ref{lema:arboles} (b)), con la orientación heredada y contiene a \( r \).
-    Por hipótesis inductiva, \( \det M' = \pm 1 \), y por lo tanto \( \det M(T, r) = \pm 1 \).
+    donde \( i \) es la posición de la fila de \( \ell \), \( j(e') \) es la posición de la columna \( e' \), y \( M_{\ell, e'} \) es la matriz que resulta de eliminar de \( M(T, r) \) la fila \( \ell \) y la columna \( e' \). Como todas las entradas de la fila de \( \ell \) son nulas salvo la de la columna \( e \), todos los términos se anulan menos el de \( e' = e \), y queda
+    \[
+        \det M(T, r) = {(-1)}^{\,i + j(e)} \, {M(T, r)}_{\ell, e} \, \det M' = \pm \det M',
+    \]
+    donde \( M' = M_{\ell, e} \) es la matriz que resulta de eliminar de \( M(T, r) \) la fila \( \ell \) y la columna \( e \). El signo final es \( \pm 1 \), por ser producto de \( {(-1)}^{\,i + j(e)} \) y de \( {M(T, r)}_{\ell, e} = \pm 1 \).
+
+    \textit{Identificación de \( M' \).} Veamos que \( M' = M(T - \ell, r) \). Por el Lema~\ref{lema:arboles} (b), \( T - \ell \) es un árbol, con \( n - 1 \geq 2 \) vértices, que contiene a \( r \) (pues \( \ell \neq r \)); lo orientamos con la orientación heredada de \( T \). Las filas de \( M' \) están indexadas por los vértices de \( T \) distintos de \( r \) y de \( \ell \), es decir, por \( V(T - \ell) \setminus \{r\} \); sus columnas, por las aristas de \( T \) distintas de \( e \), es decir, por \( E(T - \ell) \). Las entradas coinciden, pues cada una depende únicamente de si el vértice es origen, destino o no es extremo de la arista, y eso no cambia al eliminar \( \ell \).
+
+    \textit{Conclusión.} Por hipótesis inductiva aplicada a \( T - \ell \), \( \det M' = \det M(T - \ell, r) = \pm 1 \), y por lo tanto \( \det M(T, r) = \pm \det M' = \pm 1 \).
 \end{proof}
 
 Ahora sí, demostraremos el Teorema de Kirchhoff haciendo uso de todos los resultados anteriores.
