@@ -59,58 +59,7 @@
     La longitud de un recorrido, cadena o camino en un grafo es el número de aristas que contiene. Si \( R \) es el recorrido, notaremos \( \ell(R) \) a su longitud.
 \end{definition}
 
-\begin{definition}
-    Un grafo de Petersen es un grafo simple cuyos vértices son subconjuntos de dos elementos de un conjunto de cinco elementos tales que dos vértices son adyacentes si y sólo si los subconjuntos correspondientes son disjuntos.
-\end{definition}
-Un ejemplo del grafo de Petersen se puede construir tomando el conjunto de cinco elementos \( P = \{1,2,3,4,5\} \) y considerando todos los subconjuntos de dos elementos como vértices. Dos vértices son adyacentes si y sólo si los subconjuntos correspondientes son disjuntos.
-\begin{center}
-    \begin{tikzpicture}[
-            vertex/.style={circle, draw, fill=black, inner sep=1.5pt, outer sep=0pt},
-        ]
-
-        \def\R{2.8}
-        \def\r{1.3}
-
-        \node[vertex] (o1) at (90:\R) {};
-        \node[above=3pt] at (o1) {12};
-
-        \node[vertex] (o2) at (18:\R) {};
-        \node[above right=2pt] at (o2) {34};
-
-        \node[vertex] (o3) at (306:\R) {};
-        \node[below right=2pt] at (o3) {51};
-
-        \node[vertex] (o4) at (234:\R) {};
-        \node[below left=2pt] at (o4) {23};
-
-        \node[vertex] (o5) at (162:\R) {};
-        \node[above left=2pt] at (o5) {45};
-
-        \node[vertex] (i1) at (90:\r) {};
-        \node[right=3pt] at (i1) {35};
-
-        \node[vertex] (i2) at (18:\r) {};
-        \node[below right=2pt] at (i2) {52};
-
-        \node[vertex] (i3) at (306:\r) {};
-        \node[left=3pt] at (i3) {24};
-
-        \node[vertex] (i4) at (234:\r) {};
-        \node[below right] at (i4) {41};
-
-        \node[vertex] (i5) at (162:\r) {};
-        \node[above right=2pt] at (i5) {13};
-
-        \draw[thick] (o1) -- (o2) -- (o3) -- (o4) -- (o5) -- (o1);
-
-        \draw[thick] (i1) -- (i3) -- (i5) -- (i2) -- (i4) -- (i1);
-
-        \foreach \x in {1,...,5} {
-                \draw[thick] (o\x) -- (i\x);
-            }
-
-    \end{tikzpicture}
-\end{center}
+Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos el conjunto de cinco elementos \( P = \{1,2,3,4,5\} \), cuyos subconjuntos de dos elementos son los vértices.
 
 \begin{ejercicioEntregar}{2}
     Probar que el grafo de Petersen no tiene ciclos de longitud 7.
