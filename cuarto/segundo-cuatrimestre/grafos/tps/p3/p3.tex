@@ -1,7 +1,7 @@
 Recordemos la noción de conjunto independiente (Definición~\ref{def:conjunto-independiente} de la Práctica~I).
 
 \begin{definition}\label{def:bipartito}
-    Un grafo \( G \) es \textbf{bipartito} si existe una partición de \( V(G) \) en dos conjuntos no vacíos \( A \) y \( B \) (a la que llamaremos una \textbf{bipartición} de \( G \)) tal que toda arista de \( G \) tiene un extremo en \( A \) y el otro en \( B \). Equivalentemente, \( A \) y \( B \) son conjuntos independientes de \( G \).
+    Un grafo \( G \) es \textbf{bipartito} si existe una partición de \( V(G) \) en dos conjuntos \( A \) y \( B \) (a la que llamaremos una \textbf{bipartición} de \( G \)) tal que toda arista de \( G \) tiene un extremo en \( A \) y el otro en \( B \). Equivalentemente, \( A \) y \( B \) son conjuntos independientes de \( G \).
 \end{definition}
 
 \begin{ejercicio}{1}
@@ -106,7 +106,7 @@ Recordemos la definición de subgrafo de la Práctica I, Definición~\ref{def:su
 \begin{proof}
     El primer grafo de 11 aristas contiene ciclos de longitud impar (e.g \(l-t-r-d_4-d_3-d_2-d_1-l\)). Eliminemos la mínima cantidad de aristas tal que se rompan todos los ciclos impares. Removiendo \( \{d_4, r\} \) obtenemos un subgrafo bipartito de 10 aristas. Como el grafo original no es bipartito, el subgrafo resultante es maximal. No es único, ya que eliminar \( \{d_3, d_4\} \) o \( \{d_2, d_3\} \) produce subgrafos bipartitos de 10 aristas.
 
-    El segundo grafo de 12 aristas también posee múltiples ciclos impares disjuntos en aristas, lo que significa que eliminar una sola arista no será suficiente para volverlo bipartito. Debemos eliminar al menos dos. Si eliminamos las dos aristas cruzadas del centro (\( \{t_2, b_3\} \) y \( \{t_3, b_2\} \)), el grafo resultante no tiene ciclos impares y por lo tanto es bipartito, conservando 10 aristas. Este subgrafo es maximal. Tampoco es único: eliminando las dos aristas \( \{t_1, t_4\} \) y \( \{b_1, b_4\} \) obtendríamos otro subgrafo bipartito diferente de 10 aristas.
+    El segundo grafo de 12 aristas también posee múltiples ciclos impares disjuntos en aristas por ejemplo \( t_1 - t_2 - b_3 - t_3 - t_4 - t_1 \), lo que significa que eliminar una sola arista no será suficiente para volverlo bipartito. Debemos eliminar al menos dos. Si eliminamos las dos aristas cruzadas del centro (\( \{t_2, b_3\} \) y \( \{t_3, b_2\} \)), el grafo resultante no tiene ciclos impares y por lo tanto es bipartito, conservando 10 aristas. Este subgrafo es maximal. Tampoco es único: eliminando las dos aristas \( \{t_1, t_4\} \) y \( \{b_1, b_4\} \) obtendríamos otro subgrafo bipartito diferente de 10 aristas.
 
     \begin{center}
         \begin{tikzpicture}[

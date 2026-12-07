@@ -35,6 +35,13 @@
 
 \vspace{0.5cm}
 
+\begin{lemma}
+    Si \( G \) es un grafo conexo con al menos 3 vértices y con un vértice de corte, entonces \( G \) no es hamiltoniano.
+\end{lemma}
+\begin{proof}
+    Sea \( v \) un vértice de corte de \( G \). Entonces \( G - v \) tiene al menos dos componentes conexas \( C_1 \) y \( C_2 \). Supongamos que \( G \) tiene un ciclo hamiltoniano \( H \). Como \( H \) debe pasar por todos los vértices de \( G \), debe pasar por \( v \) y por al menos un vértice de \( C_1 \) y uno de \( C_2 \). Pero al eliminar \( v \) de \( H \), el ciclo se rompe y no puede cubrir todos los vértices de \( G - v \) en un solo camino, lo cual es una contradicción. Por lo tanto, \( G \) no puede ser hamiltoniano.
+\end{proof}
+
 \begin{ejercicioEntregar}{2}
     Hallar un grafo simple y conexo, con a lo sumo 6 vértices y al menos una arista, que verifique cada una de las siguientes condiciones:
     \begin{enumerate}
@@ -47,7 +54,7 @@
     Para cada una de las condiciones, podemos construir un grafo que la cumpla:
     \begin{enumerate}
         \item Un ciclo de 6 vértices \( C_6 \) es euleriano y hamiltoniano.
-        \item Dos triángulos \( K_3 \) con un vértice en común son eulerianos (4 vértices de grado 2 y 1 de grado 4), pero es fácil ver que no es hamiltoniano.
+        \item Dos triángulos \( K_3 \) con un vértice en común son eulerianos (4 vértices de grado 2 y 1 de grado 4), pero es fácil ver que no es hamiltoniano pues tiene un vértice de corte.
         \item El grafo \( K_{3, 3} \) cumple que es hamiltoniano (por el \textbf{Ejercicio 3}), pero no es euleriano pues todos sus vértices tienen grado 3.
     \end{enumerate}
 \end{proof}
