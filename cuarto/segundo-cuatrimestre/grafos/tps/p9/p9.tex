@@ -1,5 +1,7 @@
+Recordemos la definición de la Práctica II de vértice de corte Definición~\ref{def:vertice-de-corte}.
+
 \begin{definition}
-    Sea \( G \) un grafo. Un \textbf{vértice de corte} de \( G \) es un vértice \( v \) tal que \( G - v \) tiene más componentes conexas que \( G \). Una \textbf{arista de corte} (o puente) de \( G \) es una arista \( e \) tal que \( G - e \) tiene más componentes conexas que \( G \).
+    Sea \( G \) un grafo definimos \textbf{arista de corte} (o puente) de \( G \) es una arista \( e \) tal que \( G - e \) tiene más componentes conexas que \( G \).
 \end{definition}
 
 \begin{ejercicioEntregar}{1}
@@ -28,9 +30,7 @@
     Dado un grafo \( G = (V, E) \) y \( S \subseteq V \), llamamos \( \overline{S} = V \setminus S \) y \( [S, \overline{S}] \) al conjunto de aristas de \( G \) con un extremo en \( S \) y el otro en \( \overline{S} \). Un \textbf{corte por aristas} de \( G \) es un conjunto de aristas de la forma \( [S, \overline{S}] \) para algún \( S \subseteq V \) (si \( S = \emptyset \) o \( S = V \) se obtiene el corte vacío).
 \end{definition}
 
-\begin{definition}
-    La \textbf{diferencia simétrica} de dos conjuntos \( A \) y \( B \) es \( A \triangle B = (A \setminus B) \cup (B \setminus A) \).
-\end{definition}
+Recordemos la definición de diferencia simétrica de dos conjuntos (Def.~\ref{def:dif-sim}).
 
 \begin{ejercicioEntregar}{3}
     Probar que la diferencia simétrica de dos cortes por aristas de un grafo \( G \) es también un corte.

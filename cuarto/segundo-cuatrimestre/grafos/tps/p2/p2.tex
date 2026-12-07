@@ -52,11 +52,7 @@
 \clearpage
 
 \begin{definition}
-    El grado de un vértice \( v \) en un grafo \( G \), denotado \( \deg(v) \), es el número de aristas incidentes a \( v \).
-\end{definition}
-
-\begin{definition}
-    La longitud de un recorrido, cadena o camino en un grafo es el número de aristas que contiene. Si \( R \) es el recorrido, notaremos \( \ell(R) \) a su longitud.
+    La \textbf{longitud} de un recorrido, cadena o camino en un grafo es el número de aristas que contiene. Si \( R \) es el recorrido, notaremos \( \ell(R) \) a su longitud.
 \end{definition}
 
 Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos el conjunto de cinco elementos \( P = \{1,2,3,4,5\} \), cuyos subconjuntos de dos elementos son los vértices.
@@ -143,9 +139,7 @@ Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos
 
 \vspace{0.5cm}
 
-\begin{definition}
-    Una \textbf{componente conexa} de un grafo \( G \) es un subgrafo conexo maximal de \( G \), es decir, un subgrafo conexo que no está contenido en ningún subgrafo conexo más grande de \( G \).
-\end{definition}
+Recordemos la definición de componente conexa~\ref{def:componente-conexa} de la Práctica I.
 
 \begin{ejercicioEntregar}{5}
     Sea \( G \) el grafo simple con conjunto de vértices \( \{1, 2, \ldots, 15\} \) tal que \( i \) y \( j \) son adyacentes si y sólo si su máximo común divisor es mayor que 1. Contar las componentes conexas de \( G \) y hallar un camino de longitud máxima en \( G \).
@@ -212,7 +206,7 @@ Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos
     Dado un grafo simple \( G \), el \textbf{complemento} de \( G \), denotado \( \overline{G} \), es el grafo con el mismo conjunto de vértices que \( G \) en el que dos vértices distintos son adyacentes si y sólo si no lo son en \( G \).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{def:vertice-de-corte}
     Un \textbf{vértice de corte} de un grafo \( G \) es un vértice \( v \) tal que \( G - v \) tiene más de una componente conexa que \( G \).
 \end{definition}
 
@@ -271,7 +265,7 @@ Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos
     Dado que \( n \ge 4 \), \( G - u \) tiene al menos \( 3 \) vértices, por lo que existe algún vértice fuera de \( \{ x \} \), que pertenece a otra componente conexa. Por lo tanto, \( G - u \) tiene al menos dos componentes conexas, mientras que \( G \) tiene una \( \therefore u \) es un vértice de corte en \( G \).
 \end{proof}
 
-\clearpage
+\vspace{0.5cm}
 
 \begin{definition}
     Dado un grafo \( G \) y un subconjunto de vértices \( S \subseteq V(G) \), el \textbf{subgrafo inducido} por \( S \), denotado \( G[S] \), es el grafo con conjunto de vértices \( S \) cuyas aristas son exactamente las aristas de \( G \) con ambos extremos en \( S \).
@@ -302,5 +296,5 @@ Para el grafo de Petersen (Definición~\ref{def:petersen}, Práctica I) usaremos
               Consideremos el subgrafo inducido por \( S = \{u, x, y\} \). Sabemos que \( ux \in E(G) \) y \( xy \in E(G) \). Además, sabemos que \( uy \notin E(G) \) (porque \( u \) y \( v \) no comparten vecinos, e \( y \) es un vecino de \( v \)). Este subgrafo de tres vértices tiene exactamente dos aristas \( ux \) y \( xy \), contradiciendo la hipótesis.
     \end{itemize}
 
-    En todos los casos posibles, la suposición de que \( G \) no es completo nos lleva a encontrar un subgrafo inducido con exactamente dos aristas \( \therefore G \) debe ser completo.
+    En todos los casos posibles, la suposición de que \( G \) no es completo nos lleva a encontrar un subgrafo inducido con exactamente dos aristas \( \therefore \, G \) debe ser completo.
 \end{proof}

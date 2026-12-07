@@ -45,6 +45,10 @@
     Un grafo \( G \) se dice \textbf{conexo} si, para todo par de vértices \( u \) y \( v \) de \( G \), existe una sucesión de vértices que comienza en \( u \), termina en \( v \) y tal que vértices consecutivos son adyacentes. Caso contrario, diremos que \( G \) es \textbf{disconexo}.
 \end{definition}
 
+\begin{definition}\label{def:subgrafo}
+    Un \textbf{subgrafo} de un grafo \( G \) es un grafo \( H \) tal que \( V(H) \subseteq V(G) \), \( E(H) \subseteq E(G) \), y los extremos de cada arista de \( H \) son los mismos que tiene en \( G \).
+\end{definition}
+
 \begin{definition}\label{def:componente-conexa}
     Una \textbf{componente conexa} de un grafo \( G \) es un subgrafo conexo maximal de \( G \), es decir, un subgrafo conexo que no está contenido en ningún subgrafo conexo más grande de \( G \).
 \end{definition}

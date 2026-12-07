@@ -7,12 +7,14 @@
     Un \textbf{circuito euleriano} de un grafo \( G \) es una cadena cerrada que contiene a todas las aristas de \( G \), es decir, que recorre cada arista de \( G \) exactamente una vez. Un grafo se dice \textbf{euleriano} si posee un circuito euleriano.
 \end{definition}
 
+\begin{teorema}
+    Un grafo conexo \( G \) es euleriano si y sólo si todos sus vértices tienen grado par.
+\end{teorema}
+
 \begin{ejercicioEntregar}{1}
     Determinar los posibles valores de \( m \) y \( n \) para los que el grafo bipartito completo \( K_{m,n} \) sea euleriano.
 \end{ejercicioEntregar}
 \begin{proof}
-    Recordemos que un grafo conexo posee un circuito euleriano si y sólo si todos sus vértices tienen grado par.
-
     Consideremos el grafo bipartito completo y conexo \(K_{m,n}\) con particiones \(A\) y \(B\), donde \(|A| = m\) y \(|B| = n\). Por definición, cada vértice de un conjunto está adyacente a todos los vértices del otro conjunto. Entonces, tenemos que:
     \begin{itemize}
         \item Todo vértice \(v \in A\) está conectado a los \(n\) vértices de \(B\), por lo que \(\text{deg}(v) = n\).
@@ -148,9 +150,7 @@
 
 \vspace{0.5cm}
 
-\begin{definition}
-    Una cadena de un grafo \( G \) es una secuencia de aristas \( (e_1, e_2, \ldots, e_k) \) tal que cada par de aristas consecutivas \( e_i \) y \( e_{i+1} \) comparten un vértice, y ninguna arista se repite en la secuencia.
-\end{definition}
+Recordemos la definición de cadena de la Práctica II, Definición~\ref{def:cadena}.
 
 \begin{definition}
     Una \textbf{descomposición en cadenas} de un grafo \( G \) es una colección de cadenas \( R_1, \ldots, R_k \) de \( G \) que no comparten aristas entre sí y tales que toda arista de \( G \) pertenece a alguna \( R_i \).
