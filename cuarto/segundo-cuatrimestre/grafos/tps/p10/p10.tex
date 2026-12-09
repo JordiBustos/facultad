@@ -76,7 +76,13 @@
     Probar o mostrar un contraejemplo: todo grafo con número cromático \( k \) posee un \( k \)-coloreo en el cual alguna clase de color posee \( \alpha(G) \) vértices.
 \end{ejercicioEntregar}
 \begin{proof}[Contraejemplo]
-    Consideremos el triángulo \( G \) con los vértices \( {a, b, c} \) y para cada \( v \in \{ a, b, c \} \) agregemos dos vertices adyacentes a \( v \) llamados \( x_v \) e \( y_v \). El grafo resultante tiene número cromático 3, es fácil verlo ya que el triángulo requiere 3 colores y los vértices añadidos pueden colorearse con los mismos colores que sus vecinos. \( \alpha(G) = 6 \) pues podemos tomar los 3 pares de vértices \( x_v, y_v \text{ para} v \in \{ a, b, c \} \) (agregar cualquier vértice del triángulo rompe la independencia). Sin embargo, en cualquier 3-coloreo, cada vértice del triángulo tiene un color distinto, y por lo tanto, solo puede haber 5 vértices pertenecientes a ese color (los vértices añadidos correspondientes a los otros dos vértices del triángulo). Esto muestra que no existe un 3-coloreo con una clase de color de tamaño \( \alpha(G) \).
+    Consideremos un triángulo con vértices \( a, b, c \) y, para cada \( v \in \{ a, b, c \} \), agregamos dos vértices \( x_v \) e \( y_v \) adyacentes únicamente a \( v \). Sea \( G \) el grafo resultante (9 vértices).
+
+    \( \chi(G) = 3 \): el triángulo requiere 3 colores, y se obtiene un 3-coloreo asignando a \( x_v, y_v \) un color distinto del de \( v \).
+
+    \( \alpha(G) = 6 \): el conjunto \( \{x_a, y_a, x_b, y_b, x_c, y_c\} \) es independiente. Recíprocamente, un conjunto independiente contiene a lo sumo un vértice del triángulo; si no contiene ninguno tiene a lo sumo 6 vértices, y si contiene a \( v \) no puede contener a \( x_v, y_v \), por lo que tiene a lo sumo \( 1 + 4 = 5 \) vértices.
+
+    Ahora bien, en cualquier 3-coloreo los vértices del triángulo usan los 3 colores, uno cada uno. La clase de color de \( v \in \{a,b,c\} \) contiene a \( v \) y no puede contener a \( x_v, y_v \) (son adyacentes a \( v \)), luego tiene a lo sumo \( 1 + 4 = 5 < 6 = \alpha(G) \) vértices. Por lo tanto ninguna clase de color de ningún 3-coloreo tiene \( \alpha(G) \) vértices.
 \end{proof}
 
 \vspace{0.5cm}
@@ -89,7 +95,7 @@
     Probar o mostrar un contraejemplo: si \( G \) es conexo, entonces \( \chi(G) \le 1 + a(G) \), donde \( a(G) \) es el promedio de los grados de los vértices.
 \end{ejercicioEntregar}
 \begin{proof}[Contraejemplo]
-    La proposición es falsa, consideremos \( G \) el grafo dado por \( K_4 \) con un vértice más adyacente a cualquiera de los ya existentes. Es claro que \( \chi(G) = 4 \) y \( a(G) = (3 + 3 + 3 + 4 + 1) / 5 = 2.8 \implies \chi(G) = 4 > 1 + a(G) = 1 + 2.8 = 3.8 \).
+    La proposición es falsa. Sea \( G \) el grafo conexo dado por \( K_4 \) con un vértice más adyacente a exactamente uno de los vértices de \( K_4 \). Como \( K_4 \subseteq G \), \( \chi(G) \ge 4 \), y colorear el vértice extra con un color distinto del de su único vecino da \( \chi(G) = 4 \). Además \( a(G) = (3 + 3 + 3 + 4 + 1) / 5 = 2.8 \), luego \( \chi(G) = 4 > 3.8 = 1 + a(G) \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -109,8 +115,7 @@
     Definimos un nuevo coloreo \( c' \) de \( G \): para cada \( v\in V_i \) ponemos \( c'(v)=j(v) \), y para \( v\notin V_i \) ponemos \( c'(v)=c(v) \). Veamos que \( c' \) es propio. Sea \( xy \) una arista de \( G \).
     \begin{itemize}
         \item Si \( x,y\notin V_i \), entonces \( c'(x)=c(x)\ne c(y)=c'(y) \).
-        \item Como \( V_i \) es independiente, no pueden estar ambos en
-              \( V_i \).
+        \item Si \( x,y\in V_i \): imposible, pues \( V_i \) es independiente.
         \item Si \( x\in V_i \) e \( y\notin V_i \), entonces
               \( y\notin V_{j(x)} \) porque \( x \) no tiene vecinos en
               \( V_{j(x)} \), luego
