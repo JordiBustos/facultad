@@ -1,11 +1,64 @@
-\begin{ejercicio}{1}
-    Hallar el número clique, el número de independencia y el número cromático del siguiente grafo. ¿Es crítico?
-    \begin{center}
-        \includegraphics[page=1, trim=265pt 482pt 227pt 200pt, clip, width=0.35\linewidth]{p10/43_11_22112026042242.pdf}
-    \end{center}
-\end{ejercicio}
-\begin{proof}
+\begin{definition}
+    Un \( k \)-\textbf{coloreo} (propio) de \( G \) es una función \( c : V(G) \to \{1, \dots, k\} \) tal que \( c(u) \ne c(v) \) para toda arista \( uv \). El \textbf{número cromático} \( \chi(G) \) es el mínimo \( k \) para el cual \( G \) admite un \( k \)-coloreo.
+\end{definition}
 
+\begin{definition}
+    Decimos que un grafo es \textbf{cromáticamente crítico} si para todo vértice \( v \) se cumple que \( \chi(G - v) < \chi(G) \).
+\end{definition}
+
+\begin{ejercicioEntregar}{1}
+    Hallar el número clique, el número de independencia y el número cromático del siguiente grafo. ¿Es crítico?
+
+
+    \begin{center}
+        \begin{tikzpicture}[
+                scale=1.1,
+                v/.style={circle, fill=black, inner sep=1.8pt},
+                every label/.style={font=\small}
+            ]
+            % vertices del pentagono
+            \node[v, label=above:$t$]        (t) at (0,3)       {};
+            \node[v, label=right:$r$]        (r) at (2.85,0.93) {};
+            \node[v, label=below right:$q$]  (q) at (1.76,-2.43) {};
+            \node[v, label=below left:$p$]   (p) at (-1.76,-2.43) {};
+            \node[v, label=left:$\ell$]      (l) at (-2.85,0.93) {};
+            % vertices centrales
+            \node[v, label=left:$u$]         (u) at (-0.95,-0.2) {};
+            \node[v, label=right:$w$]        (w) at (0.95,-0.2)  {};
+
+            % pentagono
+            \draw[thick] (t) -- (r) -- (q) -- (p) -- (l) -- (t);
+            % aristas interiores
+            \draw[thick] (t) -- (u);
+            \draw[thick] (t) -- (w);
+            \draw[thick] (l) -- (w);
+            \draw[thick] (r) -- (u);
+            \draw[thick] (u) -- (q);
+            \draw[thick] (w) -- (p);
+        \end{tikzpicture}
+    \end{center}
+\end{ejercicioEntregar}
+\begin{proof}
+    \textbf{Número de clique.} El grafo tiene triángulos, por ejemplo \( \{t,\ell,w\} \), y no contiene ningún \( K_4 \), luego \( \omega(G)=3 \).
+
+    \textbf{Número de independencia.} Los conjuntos \( \{\ell,w,p\} \) y \( \{r,u,q\} \) son triángulos. Un conjunto independiente que no usa \( t \) toma a lo sumo un vértice de cada uno de ellos, así que tiene a lo sumo 2 vértices. Si usa \( t \), los únicos vértices no adyacentes a \( t \) son \( p \) y \( q \), que son adyacentes entre sí, por lo que solo se puede agregar uno de ellos. Luego \( \alpha(G)=2 \).
+
+    \textbf{Número cromático.} Supongamos que existe un 3-coloreo \( c \) con colores \( 1,2,3 \). Como \( \{t,\ell,w\} \) es un triángulo, podemos suponer \( c(t)=1,\ c(\ell)=2,\ c(w)=3 \). El vértice \( p \) es adyacente a \( \ell \) y a \( w \), así que \( c(p)=1 \). Por otro lado, \( \{t,r,u\} \) es un triángulo, por lo que \( r \) y \( u \) usan los colores \( 2 \) y \( 3 \), y como \( q \) es adyacente a ambos, \( c(q)=1 \). Pero \( pq \) es una arista y \( c(p)=c(q)=1 \), absurdo. Entonces \( \chi(G)\ge 4 \). Como colorear \( t \) con el color 4 y el resto con 3 colores (ver abajo, coloreo de \( G-t \)) da un 4-coloreo, \( \chi(G)=4 \).
+
+    \textbf{Criticidad.} Veamos que \( \chi(G-v) = 3 \) para todo vértice \( v \).
+    Por simetría (el grafo es invariante bajo la reflexión respecto del eje
+    vertical, \( (\ell\ r)(w\ u)(p\ q) \), y bajo el intercambio
+    \( (\ell\ w) \)), alcanza considerar \( v \in \{t,\ell,p\} \).
+    Los siguientes son 3-coloreos propios:
+    \begin{center}
+        \begin{tabular}{c|cccccccc}
+                         & \( t \) & \( \ell \) & \( w \) & \( p \) & \( r \) & \( u \) & \( q \) \\ \hline
+            \( G-t \)    & ---     & 1          & 2       & 3       & 2       & 3       & 1       \\
+            \( G-\ell \) & 1       & ---        & 3       & 2       & 2       & 3       & 1       \\
+            \( G-p \)    & 1       & 2          & 3       & ---     & 2       & 3       & 1       \\
+        \end{tabular}
+    \end{center}
+    Luego \( \chi(G-v)<4=\chi(G) \) para todo \( v \), y \( G \) es crítico.
 \end{proof}
 
 \vspace{0.5cm}
@@ -19,21 +72,17 @@
 
 \vspace{0.5cm}
 
-\begin{ejercicio}{3}
+\begin{ejercicioEntregar}{3}
     Probar o mostrar un contraejemplo: todo grafo con número cromático \( k \) posee un \( k \)-coloreo en el cual alguna clase de color posee \( \alpha(G) \) vértices.
-\end{ejercicio}
-\begin{proof}
-
+\end{ejercicioEntregar}
+\begin{proof}[Contraejemplo]
+    Consideremos el triángulo \( G \) con los vértices \( {a, b, c} \) y para cada \( v \in \{ a, b, c \} \) agregemos dos vertices adyacentes a \( v \) llamados \( x_v \) e \( y_v \). El grafo resultante tiene número cromático 3, es fácil verlo ya que el triángulo requiere 3 colores y los vértices añadidos pueden colorearse con los mismos colores que sus vecinos. \( \alpha(G) = 6 \) pues podemos tomar los 3 pares de vértices \( x_v, y_v \text{ para} v \in \{ a, b, c \} \) (agregar cualquier vértice del triángulo rompe la independencia). Sin embargo, en cualquier 3-coloreo, cada vértice del triángulo tiene un color distinto, y por lo tanto, solo puede haber 5 vértices pertenecientes a ese color (los vértices añadidos correspondientes a los otros dos vértices del triángulo). Esto muestra que no existe un 3-coloreo con una clase de color de tamaño \( \alpha(G) \).
 \end{proof}
 
 \vspace{0.5cm}
 
 \begin{definition}
-    Un \( k \)-\textbf{coloreo} (propio) de \( G \) es una función \( c : V(G) \to \{1, \dots, k\} \) tal que \( c(u) \ne c(v) \) para toda arista \( uv \). El \textbf{número cromático} \( \chi(G) \) es el mínimo \( k \) para el cual \( G \) admite un \( k \)-coloreo.
-\end{definition}
-
-\begin{definition}
-    El \textbf{grado promedio} de \( G = (V, E) \) es \( a(G) = \dfrac{1}{|V|} \sum_{v \in V} d(v) = \dfrac{2|E|}{|V|} \). Un grafo es \textbf{conexo} si existe un camino entre todo par de vértices.
+    El \textbf{grado promedio} de \( G = (V, E) \) es \( a(G) = \dfrac{1}{|V|} \sum_{v \in V} d(v) = \dfrac{2|E|}{|V|} \).
 \end{definition}
 
 \begin{ejercicioEntregar}{4}
@@ -109,42 +158,18 @@
 
 \vspace{0.5cm}
 
-\begin{comment}
-    \begin{definition}
-        El \textbf{polinomio cromático} \( P(G, k) \) es la cantidad de \( k \)-coloreos propios de \( G \) (con colores en \( \{1, \dots, k\} \), no necesariamente todos usados). Es un polinomio en \( k \).
-    \end{definition}
-
-    \begin{proposition}[Recurrencia de borrado-contracción]
-        Si \( e \) es una arista de un grafo simple \( G \), entonces \( P(G, k) = P(G - e, k) - P(G / e, k) \), donde \( G / e \) es el grafo que resulta de contraer \( e \) (identificando sus extremos y eliminando aristas paralelas).
-    \end{proposition}
-
-    \begin{observation}
-        Para el camino \( P_n \) de \( n \) vértices (y, más generalmente, para todo árbol de \( n \) vértices), \( P(P_n, k) = k(k-1)^{n-1} \). El ciclo \( C_n \) es el grafo conexo 2-regular de \( n \) vértices; \( C_n / e \cong C_{n-1} \) para \( n \ge 4 \) y \( C_n - e \cong P_n \).
-    \end{observation}
-\end{comment}
-
-\begin{ejercicioEntregar}{11}
+\begin{ejercicio}{11}
     Probar que el polinomio cromático de \( C_n \) es \( {(k-1)}^n + {(-1)}^n (k-1) \).
-\end{ejercicioEntregar}
+\end{ejercicio}
 \begin{proof}
 
 \end{proof}
 
 \vspace{0.5cm}
 
-\begin{comment}
-    \begin{definition}
-        El \textbf{polinomio cromático} \( P(G, k) \) es la cantidad de \( k \)-coloreos propios de \( G \), es decir, de funciones \( c : V(G) \to \{1, \dots, k\} \) con \( c(u) \ne c(v) \) para toda arista \( uv \). Es un polinomio en \( k \); para un grafo sin aristas de \( n \) vértices, \( P(G, k) = k^n \).
-    \end{definition}
-
-    \begin{observation}
-        Si \( p(k) = \sum_i a_i k^i \) es un polinomio, la suma de sus coeficientes es \( \sum_i a_i = p(1) \).
-    \end{observation}
-\end{comment}
-
-\begin{ejercicioEntregar}{12}
+\begin{ejercicio}{12}
     Probar que la suma de los coeficientes del polinomio cromático de un grafo es \( 0 \), a menos que el grafo no posea aristas.
-\end{ejercicioEntregar}
+\end{ejercicio}
 \begin{proof}
 
 \end{proof}
