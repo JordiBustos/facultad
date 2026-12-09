@@ -88,8 +88,8 @@
 \begin{ejercicioEntregar}{4}
     Probar o mostrar un contraejemplo: si \( G \) es conexo, entonces \( \chi(G) \le 1 + a(G) \), donde \( a(G) \) es el promedio de los grados de los vértices.
 \end{ejercicioEntregar}
-\begin{proof}
-
+\begin{proof}[Contraejemplo]
+    La proposición es falsa, consideremos \( G \) el grafo dado por \( K_4 \) con un vértice más adyacente a cualquiera de los ya existentes. Es claro que \( \chi(G) = 4 \) y \( a(G) = (3 + 3 + 3 + 4 + 1) / 5 = 2.8 \implies \chi(G) = 4 > 1 + a(G) = 1 + 2.8 = 3.8 \).
 \end{proof}
 
 \vspace{0.5cm}
@@ -102,7 +102,25 @@
     Dado un coloreo óptimo de un grafo, probar que para toda clase de color existe un vértice en ella que es adyacente a al menos un vértice de toda otra clase de color.
 \end{ejercicioEntregar}
 \begin{proof}
+    Sea \( c \) un coloreo óptimo de \( G \) con clases de color \( V_1,\dots,V_k \), donde \( k=\chi(G) \). Cada \( V_i \) es no vacía e independiente. Si \( k=1 \) no hay otras clases y no hay nada que probar, así que suponemos \( k\ge 2 \).
 
+    Supongamos, por el absurdo, que existe una clase \( V_i \) tal que ningún vértice de \( V_i \) es adyacente a al menos un vértice de cada otra clase. Entonces, para cada \( v\in V_i \) existe \( j(v) \ne i \) tal que \( v \) no tiene vecinos en \( V_{j(v)} \).
+
+    Definimos un nuevo coloreo \( c' \) de \( G \): para cada \( v\in V_i \) ponemos \( c'(v)=j(v) \), y para \( v\notin V_i \) ponemos \( c'(v)=c(v) \). Veamos que \( c' \) es propio. Sea \( xy \) una arista de \( G \).
+    \begin{itemize}
+        \item Si \( x,y\notin V_i \), entonces \( c'(x)=c(x)\ne c(y)=c'(y) \).
+        \item Como \( V_i \) es independiente, no pueden estar ambos en
+              \( V_i \).
+        \item Si \( x\in V_i \) e \( y\notin V_i \), entonces
+              \( y\notin V_{j(x)} \) porque \( x \) no tiene vecinos en
+              \( V_{j(x)} \), luego
+              \( c'(y)=c(y)\ne j(x)=c'(x) \).
+    \end{itemize}
+    Además \( c' \) no usa el color \( i \), así que usa a lo sumo
+    \( k-1 \) colores. Esto contradice que \( \chi(G)=k \).
+
+    Por lo tanto, para toda clase de color \( V_i \) existe un vértice en
+    ella que es adyacente a al menos un vértice de cada otra clase.
 \end{proof}
 
 \vspace{0.5cm}
