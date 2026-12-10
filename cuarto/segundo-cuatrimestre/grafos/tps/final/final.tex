@@ -333,13 +333,59 @@ El ejemplo más famoso de aplicación es el conteo de árboles con vértices eti
     Para \( n \geq 2 \), el grafo completo \( K_n \) tiene \( n^{n-2} \) árboles generadores; equivalentemente, hay \( n^{n-2} \) árboles con vértices etiquetados \( 1, \ldots, n \).
 \end{corolario}
 \begin{proof}
-    Para \( K_n \), \( D = (n-1) I \) y \( A = J - I \), luego \( L = nI - J \) y \( L(r) = n I_{n-1} - J_{n-1} \).
-    La matriz \( J_{n-1} \) satisface \( J_{n-1}\mathbf{1} = (n-1)\mathbf{1} \), y \( J_{n-1} w = 0 \) para todo \( w \) en el subespacio \( W = \{ w \in \R^{n-1} : w_1 + \cdots + w_{n-1} = 0 \} \), de dimensión \( n - 2 \).
-    Como \( \R^{n-1} = \langle \mathbf{1} \rangle \oplus W \) (pues \( \mathbf{1} \notin W \)), la matriz \( n I - J_{n-1} \) actúa como la multiplicación por \( n - (n-1) = 1 \) sobre \( \langle \mathbf{1} \rangle \) y por \( n \) sobre \( W \). Entonces
+    En el grafo completo \(K_n\), cada vértice tiene grado \(n - 1\) y cada par de vértices distintos es adyacente mediante una única arista (\(a_{ij} = 1\) para todo \(i \neq j\)). Así, \(D = (n-1)I_n\) y \(A = J_n - I_n\), donde \(J_n\) es la matriz de \(n \times n\) con todas sus entradas iguales a \(1\). Por lo tanto, la matriz laplaciana de \(K_n\) es
     \[
-        \det L(r) = 1 \cdot n^{n-2} = n^{n-2},
+        L = D - A = nI_n - J_n =
+        \begin{pmatrix}
+            n-1    & -1     & \cdots & -1     \\
+            -1     & n-1    & \cdots & -1     \\
+            \vdots & \vdots & \ddots & \vdots \\
+            -1     & -1     & \cdots & n-1
+        \end{pmatrix}_{n \times n}.
     \]
-    y el resultado se sigue del Teorema~\ref{teo:kirchhoff}.
+
+    Fijemos un índice arbitrario \( r \in \{1, \dots, n\} \). El Teorema de Kirchoff establece que \(\tau(K_n) = \det(L(r))\), donde \( L(r) = nI_{n-1} - J_{n-1}\) es la de antes:
+    \[
+        L(r) =
+        \begin{pmatrix}
+            n-1    & -1     & \cdots & -1     \\
+            -1     & n-1    & \cdots & -1     \\
+            \vdots & \vdots & \ddots & \vdots \\
+            -1     & -1     & \cdots & n-1
+        \end{pmatrix} \in \R^{(n-1) \times (n-1)}.
+    \]
+
+    Calculamos \(\det(L(r))\) mediante operaciones elementales de columna que preservan el determinante:
+    \begin{enumerate}
+        \item Reemplazamos la primera columna por la suma de todas las columnas (\(C_1 \leftarrow C_1 + C_2 + \cdots + C_{n-1}\)). Como cada fila de \( L(r) \) tiene una entrada igual a \(n-1\) y \(n-2\) entradas iguales a \(-1\), la suma de cada fila es \((n-1) + (n-2)(-1) = 1\):
+              \[
+                  \det(L(r)) = \det
+                  \begin{pmatrix}
+                      1      & -1     & -1     & \cdots & -1     \\
+                      1      & n-1    & -1     & \cdots & -1     \\
+                      1      & -1     & n-1    & \cdots & -1     \\
+                      \vdots & \vdots & \vdots & \ddots & \vdots \\
+                      1      & -1     & -1     & \cdots & n-1
+                  \end{pmatrix}.
+              \]
+
+        \item Sumamos la primera columna a cada una de las columnas restantes (\(C_j \leftarrow C_j + C_1\) para \(j = 2, \dots, n-1\)). En dichas columnas, las entradas diagonales pasan a ser \((n-1) + 1 = n\) y las entradas fuera de la diagonal pasan a ser \(-1 + 1 = 0\):
+              \[
+                  \det(L(r)) = \det
+                  \begin{pmatrix}
+                      1      & 0      & 0      & \cdots & 0      \\
+                      1      & n      & 0      & \cdots & 0      \\
+                      1      & 0      & n      & \cdots & 0      \\
+                      \vdots & \vdots & \vdots & \ddots & \vdots \\
+                      1      & 0      & 0      & \cdots & n
+                  \end{pmatrix}.
+              \]
+    \end{enumerate}
+
+    La matriz obtenida es triangular inferior de orden \((n-1) \times (n-1)\), con un \(1\) y \(n - 2\) entradas iguales a \(n\) en su diagonal principal. En consecuencia,
+    \[
+        \tau(K_n) = \det(L(r)) = 1 \cdot \underbrace{n \cdot n \cdots n}_{n-2 \text{ veces}} = n^{n-2}. \qedhere
+    \]
 \end{proof}
 
 Es notable que el Teorema~\ref{teo:kirchhoff} permita obtener la fórmula de Cayley con tan poco trabajo; la demostración clásica de Prüfer, por ejemplo, es de naturaleza muy distinta (biyectiva, en lugar de algebraica).
