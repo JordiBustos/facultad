@@ -1,0 +1,164 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\theoremstyle{plain}
+\newtheorem*{teorema}{Teorema}
+\newtheorem*{lema}{Lema}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+
+\setlist{itemsep=2pt}
+
+\title{Análisis Funcional: Tema 2 y Ejercicio 4}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Definiciones y resultados previos}
+
+Sea \(E\) un espacio de Banach sobre \(\K\in\{\R,\mathbb{C}\}\). Escribimos \(\overline{B}=\{z:\norm{z}\le1\}\) y \(B(x_0,r)=\{z:\norm{z-x_0}<r\}\).
+
+\begin{itemize}
+    \item \(E^*\) es el espacio de funcionales lineales continuas \(\varphi:E\to\K\) y \(E^{**}=(E^*)^*\). La inyección canónica \(J:E\to E^{**}\), \((Jx)(\varphi)=\varphi(x)\), es isométrica. \(E\) es \emph{reflexivo} si \(J\) es sobreyectiva.
+    \item La \emph{topología débil} es la menos fina que hace continuo cada \(\varphi\in E^*\). Es más gruesa que la de la norma: ``débilmente cerrado'' implica ``cerrado'', y \(\operatorname{Re}\varphi\) es débilmente continua.
+    \item \(E\) es \emph{estrictamente convexo} si \(\norm{x}=\norm{y}=1\), \(x\ne y\) implican \(\norm{\tfrac{x+y}{2}}<1\) (la esfera no contiene segmentos; p.~ej.\ los espacios de Hilbert, por la ley del paralelogramo).
+    \item \(\dist(x,C)=\inf_{c\in C}\norm{x-c}\). Un \emph{autovector} de \(T\) es \(v\ne0\) con \(Tv=\lambda v\) para algún escalar \(\lambda\) (su autovalor).
+\end{itemize}
+
+Se usan sin demostración (referencias al apunte):
+\begin{enumerate}[label=(\Alph*)]
+    \item \textbf{Hahn--Banach, separación} (Cor.~5.3.5, Obs.~5.3.2). Si \(K\subset E\) es convexo, cerrado, no vacío e \(y\notin K\), existen \(\varphi\in E^*\) y \(\alpha\in\R\) con \(\operatorname{Re}\varphi(y)<\alpha\le\operatorname{Re}\varphi(k)\) para todo \(k\in K\).
+    \item \textbf{Kakutani} (Teo.~5.7.1). Si \(E\) es reflexivo, \(\overline{B}\) es débilmente compacta.
+\end{enumerate}
+
+\begin{lema}[Mazur, Cor.~5.5.3]
+    Si \(K\subset E\) es convexo y cerrado, entonces es débilmente cerrado.
+\end{lema}
+\begin{proof}
+    Sea \(y\notin K\) y \(\varphi,\alpha\) como en (A). El conjunto \(\{z:\operatorname{Re}\varphi(z)<\alpha\}\) es débilmente abierto, contiene a \(y\) y no corta a \(K\). Luego \(E\setminus K\) es débilmente abierto.
+\end{proof}
+
+\section*{Tema 2: mejor aproximación en espacios reflexivos}
+
+\begin{teorema}
+    Sea \(E\) un espacio de Banach reflexivo, \(C\subset E\) convexo, cerrado y no vacío, y \(x\notin C\).
+    \begin{enumerate}
+        \item Existe \(c_0\in C\) con \(\norm{x-c_0}=\dist(x,C)\).
+        \item Si \(E\) es estrictamente convexo, \(c_0\) es único.
+    \end{enumerate}
+\end{teorema}
+
+\noindent\emph{Idea.} En dimensión infinita las bolas no son compactas en norma, pero sí débilmente (por reflexividad). Se intersecan \(C\) y bolas \(\overline{B}(x,r)\) con \(r\downarrow d\), y la compacidad débil da un punto común. Para la unicidad, si hubiera dos puntos óptimos, su punto medio estaría en \(C\) y estrictamente más cerca de \(x\).
+
+\begin{center}
+    \begin{tikzpicture}
+        % Panel izquierdo: estrictamente convexo (norma euclídea)
+        \draw[thick] (-1.8, 0) -- (1.8, 0) node[right] {\(C\)};
+        \draw[fill=gray!12] (0, 1.2) circle (1.2);
+        \draw[dashed] (0, 1.2) -- (0, 0) node[midway, right] {\(d\)};
+        \fill (0, 1.2) circle (1.8pt) node[above] {\(x\)};
+        \fill (0, 0) circle (2pt) node[below] {\(c_0\)};
+        \node[above right] at (0.85, 2.05) {\small \(\overline{B}(x,d)\)};
+        \node[align=center, below] at (0, -0.8) {\small estrictamente convexo\\[-2pt]\small (\(\lVert\cdot\rVert_2\)): un solo \(c_0\)};
+
+        % Panel derecho: no estrictamente convexo (norma del máximo)
+        \begin{scope}[xshift=6cm]
+            \draw[thick] (-1.8, 0) -- (1.8, 0) node[right] {\(C\)};
+            \draw[fill=gray!12] (-1.2, 0) rectangle (1.2, 2.4);
+            \draw[line width=2.4pt] (-1.2, 0) -- (1.2, 0);
+            \draw[dashed] (0, 1.2) -- (0, 0) node[midway, right] {\(d\)};
+            \fill (0, 1.2) circle (1.8pt) node[above] {\(x\)};
+            \node[above right] at (1.2, 2.4) {\small \(\overline{B}(x,d)\)};
+            \node[align=center, below] at (0, -0.8) {\small no estrictamente convexo\\[-2pt]\small (\(\lVert\cdot\rVert_\infty\)): infinitos \(c_0\)};
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+
+\begin{proof}
+    Sea \(d=\dist(x,C)\).
+
+    \medskip
+    \noindent\textbf{1. Existencia.} Para \(r\in(d,d+1]\) sea \(K_r=C\cap\{z:\norm{x-z}\le r\}\).
+    \begin{itemize}
+        \item \(K_r\neq\emptyset\): como \(r>d\), hay \(c\in C\) con \(\norm{x-c}<r\).
+        \item \(K_r\) es convexo y cerrado (intersección de dos conjuntos convexos y cerrados) y acotado.
+    \end{itemize}
+    Luego cada \(K_r\) es débilmente cerrado (Mazur), y \(K_{d+1}\) es además débilmente compacto: es débilmente cerrado y está contenido en un múltiplo de \(\overline{B}\), que es débilmente compacto por Kakutani (la homotecia \(z\mapsto\rho z\) es un homeomorfismo débil).
+
+    Como \(K_r\subset K_s\) si \(r\le s\), toda intersección finita \(K_{r_1}\cap\dots\cap K_{r_n}=K_{\min r_i}\) es no vacía. Por compacidad de \(K_{d+1}\), existe
+    \[
+        c_0\in\bigcap_{d<r\le d+1}K_r .
+    \]
+    Entonces \(c_0\in C\), así que \(\norm{x-c_0}\ge d\), y \(\norm{x-c_0}\le r\) para todo \(r>d\), así que \(\norm{x-c_0}\le d\). Luego \(\norm{x-c_0}=d\).
+
+    \medskip
+    \noindent\textbf{2. Unicidad.} Como \(x\notin C\) y \(C\) es cerrado, \(d>0\) (si \(d=0\) existe una sucesión en \(C\) que tiende a \(x\), y entonces \(x\in C\)). Sean \(c_0\neq c_1\) en \(C\) con \(\norm{x-c_0}=\norm{x-c_1}=d\). Los vectores \(u=\frac{x-c_0}{d}\) y \(v=\frac{x-c_1}{d}\) tienen norma \(1\) y son distintos, así que por convexidad estricta
+    \[
+        \tfrac1d\,\norm{x-\tfrac{c_0+c_1}{2}}=\norm{\tfrac{u+v}{2}}<1 .
+    \]
+    Pero \(\frac{c_0+c_1}{2}\in C\), y está a distancia \(<d\) de \(x\): contradicción.
+\end{proof}
+
+\noindent\textbf{Observación (necesidad de las hipótesis).}
+Sin \(C\) cerrado: \(C=(0,1)\subset\R\), \(x=0\) (el ínfimo no se alcanza).
+Sin convexidad estricta: \(C=\R\times\{0\}\), \(x=(0,1)\) en \((\R^2,\norm{\cdot}_\infty)\) (figura).
+Sin reflexividad: en \(\mathcal C_0\) (sucesiones que tienden a \(0\), norma \(\infty\)), el hiperplano \(\{\xi:\sum_n2^{-n}\xi_n=1\}\) está a distancia \(1\) de \(0\), pero ningún punto suyo tiene norma \(1\).
+
+\section*{Ejercicio 4}
+
+\noindent\emph{Enunciado.} Sea \(\mathcal H\neq\{0\}\) un espacio de Hilbert y \(T\) un operador lineal. Si el conjunto \(V\) de autovectores de \(T\) tiene interior no vacío, entonces \(T=\lambda I\) para algún escalar \(\lambda\).
+
+\medskip
+\noindent\emph{Idea.} Dentro de una bola \(B(v_0,r)\subset V\) el autovalor debe ser constante, porque el punto medio de dos vectores de la bola sigue en la bola. Trasladando la bola al origen, \(\ker(T-\lambda I)\) contiene una bola \(B(0,r)\), y por escalamiento es todo \(\mathcal H\).
+
+\begin{center}
+    \begin{tikzpicture}
+        \draw[fill=gray!12] (4, 1.2) circle (1.2);
+        \draw[dashed, fill=gray!5] (0, 1.2) circle (1.2);
+        \draw[->] (2.7, 1.2) -- (1.3, 1.2) node[midway, above] {\small \(-v_0\)};
+
+        \draw[thick] (4, 1.2) -- (4.5, 1.7);
+        \fill (4, 1.2) circle (1.8pt) node[below left] {\(v_0\)};
+        \fill (4.5, 1.7) circle (1.8pt) node[right] {\(v\)};
+        \fill (4.25, 1.45) circle (1.8pt) node[left] {\(w\)};
+        \fill (0, 1.2) circle (1.8pt) node[below] {\(0\)};
+
+        \node[below] at (4, -0.1) {\small \(B(v_0, r) \subset V\)};
+        \node[below] at (0, -0.1) {\small \(B(0, r) \subset \ker(T - \lambda I)\)};
+    \end{tikzpicture}
+\end{center}
+
+\begin{proof}
+    Sean \(v_0\in V\) y \(r>0\) con \(B(v_0,r)\subset V\); en particular \(0\notin B(v_0,r)\). Un autovector tiene un único autovalor (si \(\lambda v=\mu v\) con \(v\neq0\), entonces \(\lambda=\mu\)). Sea \(\lambda\) el autovalor de \(v_0\).
+
+    \medskip
+    \noindent\textbf{Paso 1: todo \(v\in B(v_0,r)\) tiene autovalor \(\lambda\).} Sea \(\mu\) el autovalor de \(v\).
+    \begin{itemize}
+        \item Si \(v=cv_0\) (dependientes), entonces \(Tv=c\lambda v_0=\lambda v\), luego \(\mu=\lambda\).
+        \item Si \(v,v_0\) son independientes, sea \(w=\frac{v_0+v}{2}\). Como \(\norm{w-v_0}=\frac12\norm{v-v_0}<r\), vale \(w\in V\); sea \(\kappa\) su autovalor. Entonces
+              \[
+                  \tfrac\lambda2v_0+\tfrac\mu2v=Tw=\kappa w=\tfrac\kappa2v_0+\tfrac\kappa2v ,
+              \]
+              y por independencia lineal \(\lambda=\kappa=\mu\).
+    \end{itemize}
+
+    \medskip
+    \noindent\textbf{Paso 2: \(T=\lambda I\).} Si \(\norm{w}<r\), entonces \(v_0+w\in B(v_0,r)\), y por el Paso~1
+    \[
+        Tw=T(v_0+w)-Tv_0=\lambda(v_0+w)-\lambda v_0=\lambda w .
+    \]
+    Si \(w\neq0\) es arbitrario, \(w'=\frac{r}{2\norm{w}}w\) tiene \(\norm{w'}<r\), luego \(Tw'=\lambda w'\); multiplicando por \(\frac{2\norm{w}}{r}\) resulta \(Tw=\lambda w\). Como también \(T0=\lambda 0\), concluimos \(T=\lambda I\).
+\end{proof}
+
+\noindent\textbf{Observación.} Sólo se usa la linealidad y la norma (no la completitud ni el producto interno). La hipótesis del interior es necesaria: \(T(x,y)=(x,2y)\) en \(\R^2\) tiene como autovectores a los dos ejes (sin el origen), un conjunto de interior vacío, y \(T\neq\lambda I\).
+
+\end{document}
