@@ -463,8 +463,6 @@ Dos viejos conocidos, con sus casos de igualdad (que son los que nos van a impor
 \newpage
 \section{La demostración de Schmidt}\label{sec:schmidt}
 
-\subsection{La idea}
-
 Antes de meternos en las cuentas conviene saber para dónde vamos. La demostración es de naturaleza geométrica y consiste en comparar la curva con una circunferencia:
 \begin{enumerate}[label=\arabic*.]
     \item Se eligen dos rectas verticales tangentes a la curva \( \alpha \), \( x = -r \) y \( x = r \), que la dejan en el medio. Se considera la circunferencia de radio \( r \) centrada en el origen, que vive en la misma franja.
@@ -489,12 +487,10 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
     \caption{La curva \( \alpha \) entre las rectas \( x = \pm r \) y la circunferencia de radio \( r \) tangente a ambas.}\label{fig:schmidt}
 \end{figure}
 
-\subsection{La prueba}
-
 \begin{proof}[Demostración del Teorema~\ref{teo:iso} (E.~Schmidt)]
     Sea \( \alpha(s) = (x(s), y(s)) \) una parametrización por longitud de arco, \( L \)-periódica y orientada positivamente.
 
-    \textbf{Paso 1: elección de las rectas.}
+    Veamos como elegir las rectas de manera tal que queden tangentes a la curva en sus puntos más a la izquierda y más a la derecha.
     La función \( x \) es continua y periódica, así que alcanza su mínimo y su máximo. Y \textbf{no} es constante: de lo contrario \( x' \equiv 0 \), luego \( \abs{y'} = 1 \) y, por continuidad, \( y' \equiv 1 \) o \( y' \equiv -1 \), con lo que \( y \) sería estrictamente monótona,
     contradiciendo la periodicidad. Sean entonces \( m = \min_{s} x(s) < M = \max_{s} x(s) \). Hacemos dos normalizaciones:
     \begin{itemize}[leftmargin=2em]
@@ -506,8 +502,8 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
     \]
     (Trasladar no cambia ni \( L \), ni \( A \), ni \( \alpha' \).) Las rectas verticales \( x = -r \) y \( x = r \) son las que pasan por el punto más a la izquierda y por el más a la derecha de la curva, así que la curva queda entre ellas y las toca (Figura~\ref{fig:schmidt}). Son tangentes porque \( x \) es derivable y tiene un extremo en \( s = s_1 \) (y en \( s = 0 \), usando la extensión periódica), de modo que \( x'(s_1) = 0 \). Como \( \abs{\alpha'} = 1 \), esto fuerza \( \alpha'(s_1) = (0, \pm 1) \): el vector tangente es vertical, y la recta tangente por \( \alpha(s_1) = (r, y(s_1)) \) es justamente \( x = r \). Lo mismo vale en \( s = 0 \) para \( x = -r \).
 
-    \textbf{Paso 2: la circunferencia asociada.}
-    Definimos \( \bar y : [0, L] \to \R \) por
+
+    Construyamos la circunferencia de radio \( r \) tangente a las rectas \( x = \pm r \), para eso definimos \( \bar y : [0, L] \to \R \) como
     \[
         \bar y(s) = \begin{cases}
             -\sqrt{r^2 - {x(s)}^2} & \text{si } 0 \leq s \leq s_1, \\
@@ -526,7 +522,6 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
                                               & = \int_{-r}^{r} \sqrt{r^2 - u^2} \, \mathrm{d}u - \int_{r}^{-r} \sqrt{r^2 - u^2} \, \mathrm{d}u = 2 \cdot \frac{\pi r^2}{2} = \pi r^2
     \end{align*}
 
-    \textbf{Paso 3: la desigualdad.}
     Acá viene la idea central. Por el Corolario~\ref{cor:area}, \( A = \int_0^L x \, y' \, \mathrm{d}s \). Sumando con el Paso 2, los dos integrandos se combinan en un producto escalar:
     \begin{align*}
         A + \pi r^2 & = \int_0^L \left( x \, y' - \bar y \, x' \right) \mathrm{d}s = \int_0^L \big( x, \bar y \big) \cdot \big( y', -x' \big) \, \mathrm{d}s \\
@@ -539,50 +534,52 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
     \]
     Dividiendo por \( r > 0 \) se obtiene \( \sqrt{\pi A} \leq L/2 \), es decir, \( 4\pi A \leq L^2 \).
 
-    \textbf{Paso 4: el caso de igualdad.}
-    Para ver cuándo vale el signo \( = \) hay que ir mirando en qué lugar se usó cada desigualdad. Supongamos \( L^2 = 4\pi A \). Entonces \( L/2 = \sqrt{\pi A} \) y todas las desigualdades de~\eqref{eq:schmidt} son igualdades. La primera es la desigualdad entre las medias, de donde \( A = \pi r^2 \) (Lema~\ref{lema:amgm}).
-    La segunda dice que \( \int_0^L \big[ r - (x, \bar y) \cdot (y', -x') \big] \mathrm{d}s = 0 \); como el integrando es continuo y no negativo, es idénticamente nulo, y por el caso de igualdad en el Lema~\ref{lema:cs},
-    \[
-        (x, \bar y) = r \, (y', -x') \quad \text{en todo punto, en particular} \quad x = r \, y'.
-        \tag{\(\ast\ast\)}\label{eq:igualdad-x}
-    \]
-    Además \( L^2 = 4\pi A = 4\pi^2 r^2 \), o sea \( L = 2\pi r \).
+    Veamos ahora cuando ocurre la igualdad.
+    Supongamos \( L^2 = 4\pi A \), es decir, \( L/2 = \sqrt{\pi A} \). Entonces las dos desigualdades de~\eqref{eq:schmidt} son igualdades, y cada una da información:
+    \begin{itemize}[leftmargin=2em]
+        \item \emph{Igualdad en AM--GM} (Lema~\ref{lema:amgm}, con \( a = A \), \( b = \pi r^2 \)): \( A = \pi r^2 \). En particular, \( L^2 = 4\pi A = 4\pi^2 r^2 \), o sea \( L = 2\pi r \).
+        \item \emph{Igualdad en Cauchy--Schwarz}: significa \( \int_0^L \big[ r - (x, \bar y) \cdot (y', -x') \big] \mathrm{d}s = 0 \). El integrando es continuo y \( \geq 0 \) (Lema~\ref{lema:cs}), por lo que es idénticamente nulo. Entonces vale la igualdad en el Lema~\ref{lema:cs} en cada punto, y como \( \abs{(y', -x')} = 1 \) resulta \( (x, \bar y) = r \, (y', -x') \). Quedándonos con la primera coordenada,
+              \[
+                  x = r \, y' \quad \text{para todo } s.
+                  \tag{\(\ast\ast\)}\label{eq:igualdad-x}
+              \]
+    \end{itemize}
+    Ya sabemos entonces que \( A = \pi r^2 \) y que se cumple~\eqref{eq:igualdad-x}. Falta obtener una relación análoga para \( y \).
 
-    Notemos que~\eqref{eq:igualdad-x} es una identidad válida para todo valor del parámetro, de modo que no depende del punto inicial elegido; y que, sin la traslación del Paso 1, se lee
-    \( x - x_0 = r \, y' \), donde \( x_0 \) es el punto medio del rango de \( x \) y \( r \) es la mitad de ese rango.
+    Para esto se usa que la prueba no depende de la dirección elegida. Recordemos que habíamos trasladado a' \( x \) para que su rango sea \( [-r, r] \); sin esa traslación,~\eqref{eq:igualdad-x} se lee
+    \[
+        x - x_0 = r \, y',
+    \]
+    con \( x_0 \) el punto medio del rango de \( x \) y \( r \) la mitad de ese rango. Es una identidad válida para todo \( s \), así que tampoco depende del punto inicial.
 
-    Ahora repetimos el argumento con la curva rotada \( \tilde\alpha = (\tilde x, \tilde y) = (y, -x) \), que es la imagen de \( \alpha \) por la rotación de ángulo \( -\pi/2 \): sigue siendo simple, cerrada, parametrizada por longitud de arco y orientada positivamente, y
-    tiene la misma longitud \( L \) y la misma área \( A \). Por lo tanto \( L^2 = 4\pi A \) también para \( \tilde\alpha \), y lo ya demostrado (aplicado a \( \tilde\alpha \)) da \( A = \pi \tilde r^2 \) y \( \tilde x - \tilde x_0 = \tilde r \, \tilde y' \),
-    donde \( \tilde x_0 \) es el punto medio del rango de \( \tilde x = y \) y \( \tilde r \) es la mitad de ese rango. Como \( \tilde y' = -x' \), llamando \( y_0 = \tilde x_0 \) resulta
+    Consideremos ahora la curva rotada \( \tilde\alpha = (\tilde x, \tilde y) = (y, -x) \), que es la imagen de \( \alpha \) por la rotación de ángulo \( -\pi/2 \). Sigue siendo cerrada, simple, parametrizada por longitud de arco y orientada positivamente, con la misma longitud \( L \) y la misma área \( A \), así que también cumple \( L^2 = 4\pi A \). Aplicando lo anterior a \( \tilde\alpha \):
+    \begin{itemize}[leftmargin=2em]
+        \item \( A = \pi \tilde r^2 \), donde \( \tilde r \) es la mitad del rango de \( \tilde x = y \). Como también \( A = \pi r^2 \), resulta \( \tilde r = r \).
+        \item \( \tilde x - \tilde x_0 = \tilde r \, \tilde y' \), donde \( \tilde x_0 \) es el punto medio del rango de \( y \). Llamando \( y_0 = \tilde x_0 \) y usando \( \tilde y' = -x' \):
+              \[
+                  y - y_0 = -r \, x'.
+              \]
+    \end{itemize}
+
+    \textbf{Conclusión.}
+    Sean \( u = x - x_0 \) y \( v = y - y_0 \). Las dos relaciones obtenidas dicen que \( u = r \, v' \) y \( v = -r \, u' \). Como \( \alpha \) está parametrizada por longitud de arco, se cumple \( {u'}^2 + {v'}^2 = {x'}^2 + {y'}^2 = 1 \), de modo que
     \[
-        y - y_0 = - \tilde r \, x', \qquad \tilde r^2 = \frac{A}{\pi} = r^2 \implies \tilde r = r.
+        {(x - x_0)}^2 + {(y - y_0)}^2 = u^2 + v^2 = r^2 \big( {v'}^2 + {u'}^2 \big) = r^2
     \]
-    Por lo tanto, con \( u = x - x_0 \) y \( v = y - y_0 \),
+    para todo \( s \). Esto muestra que la traza de \( \alpha \) está contenida en la circunferencia \( \mathcal{C} \) de centro \( (x_0, y_0) \) y radio \( r \).
+
+    Como \( \alpha \) es una curva cerrada simple de longitud \( L = 2\pi r \) y \( \mathcal{C} \) tiene perímetro \( 2\pi r \), la imagen de \( \alpha \) cubre necesariamente toda la circunferencia \( \mathcal{C} \) una sola vez. Además, en cada punto su vector tangente es
     \[
-        u' = -\frac{v}{r}, \qquad v' = \frac{u}{r}, \qquad u^2 + v^2 = r^2 \left( x'^2 + y'^2 \right) = r^2.
+        \alpha'(s) = (u'(s), v'(s)) = \frac{1}{r} \big( -v(s), \, u(s) \big),
     \]
-    Es decir, \( \alpha(s) = (x_0, y_0) + r \big( \cos(s/r + \varphi), \sin(s/r + \varphi) \big) \) para alguna constante \( \varphi \): \( \alpha \) es una circunferencia de centro \( (x_0, y_0) \) y radio \( r \), recorrida en sentido antihorario.
+    que resulta de rotar el vector radial \( (u(s), v(s)) = \alpha(s) - (x_0, y_0) \) un ángulo \( +\pi/2 \). Por lo tanto, \( \alpha \) es la circunferencia de centro \( (x_0, y_0) \) y radio \( r \), recorrida en sentido antihorario.
+
     La recíproca ya se verificó en la introducción, y con esto queda todo demostrado.
 \end{proof}
 
 \newpage
 % =====================================================================
 \section{Consecuencias, ejemplos y comentarios}\label{sec:consecuencias}
-
-\subsection{La forma dual}
-
-El Teorema~\ref{teo:iso} se puede leer de dos maneras, según qué se deje fijo: la longitud o el área.
-
-\begin{corolario}[Forma dual]
-    Sea \( \gamma \) una curva cerrada simple regular de longitud \( L \) que encierra un área \( A \). Entonces:
-    \begin{enumerate}[label=(\roman*)]
-        \item \( A \leq \dfrac{L^2}{4\pi} \), con igualdad si y solo si \( \gamma \) es una circunferencia. En otras palabras, entre todas las curvas de longitud \( L \) dada, la circunferencia encierra el área máxima.
-        \item \( L \geq 2\sqrt{\pi A} \), con igualdad si y solo si \( \gamma \) es una circunferencia. En otras palabras, entre todas las curvas que encierran un área \( A \) dada, la circunferencia tiene la longitud mínima.
-    \end{enumerate}
-\end{corolario}
-\begin{proof}
-    Ambas afirmaciones son reformulaciones del Teorema~\ref{teo:iso}: (i) se obtiene dividiendo por \( 4\pi \) y (ii) tomando raíz cuadrada (\( L > 0 \) y \( A > 0 \)).
-\end{proof}
 
 \subsection{Algunos ejemplos}
 
