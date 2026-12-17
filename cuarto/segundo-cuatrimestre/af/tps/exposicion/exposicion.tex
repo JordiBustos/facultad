@@ -5,6 +5,7 @@
 \usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
 \usepackage{enumitem}
 \usepackage{tikz}
+\usepackage{comment}
 
 \theoremstyle{plain}
 \newtheorem*{teorema}{Teorema}
@@ -19,37 +20,32 @@
 \setlist{itemsep=2pt}
 
 \title{Análisis Funcional: Tema 2 y Ejercicio 4}
-\date{}
+\author{Jordi Bustos}
+\date{\today}
 
 \begin{document}
 \maketitle
 
 \section*{Definiciones y resultados previos}
 
-Sea \(E\) un espacio de Banach sobre \(\K\in\{\R,\mathbb{C}\}\). Escribimos \(\overline{B}=\{z:\norm{z}\le1\}\) y \(B(x_0,r)=\{z:\norm{z-x_0}<r\}\).
+Sea \(E\) un EB sobre \( \mathbb{C} \). Escribimos \(\overline{B}=\{z \in E :\norm{z}\le1\} \) y \(B(x_0,r)=\{z \in E :\norm{z-x_0}<r\} \).
 
 \begin{itemize}
-    \item \(E^*\) es el espacio de funcionales lineales continuas \(\varphi:E\to\K\) y \(E^{**}=(E^*)^*\). La inyección canónica \(J:E\to E^{**}\), \((Jx)(\varphi)=\varphi(x)\), es isométrica. \(E\) es \emph{reflexivo} si \(J\) es sobreyectiva.
-    \item La \emph{topología débil} es la menos fina que hace continuo cada \(\varphi\in E^*\). Es más gruesa que la de la norma: ``débilmente cerrado'' implica ``cerrado'', y \(\operatorname{Re}\varphi\) es débilmente continua.
-    \item \(E\) es \emph{estrictamente convexo} si \(\norm{x}=\norm{y}=1\), \(x\ne y\) implican \(\norm{\tfrac{x+y}{2}}<1\) (la esfera no contiene segmentos; p.~ej.\ los espacios de Hilbert, por la ley del paralelogramo).
-    \item \(\dist(x,C)=\inf_{c\in C}\norm{x-c}\). Un \emph{autovector} de \(T\) es \(v\ne0\) con \(Tv=\lambda v\) para algún escalar \(\lambda\) (su autovalor).
+    \item \(E^*\) es el espacio de funcionales lineales continuas \( \varphi:E\to\K \) y \(E^{**}={(E^*)}^*\). La inyección canónica \(J:E\to E^{**}\), \((Jx)(\varphi)=\varphi(x)\), es isométrica. \(E\) es \emph{reflexivo} si \(J\) es sobreyectiva.
+    \item La \emph{topología débil} es la menos fina que hace continuo cada \(\varphi\in E^*\). Es más gruesa que la de la norma: ``débilmente cerrado'' implica ``cerrado'', y \(\operatorname{Re}\varphi \) es débilmente continua.
+    \item \(E\) es \emph{estrictamente convexo} si \(\norm{x}=\norm{y}=1\), \(x\ne y\) implican \(\norm{\tfrac{x+y}{2}}<1\).
+    \item \(\dist(x,C)=\inf_{c\in C}\norm{x-c}\).
+    \item Un \emph{autovector} de \(T\) es \(v\ne0\) con \(Tv=\lambda v\) para algún escalar \( \lambda \) (su autovalor).
 \end{itemize}
 
 Se usan sin demostración (referencias al apunte):
+
 \begin{enumerate}[label=(\Alph*)]
-    \item \textbf{Hahn--Banach, separación} (Cor.~5.3.5, Obs.~5.3.2). Si \(K\subset E\) es convexo, cerrado, no vacío e \(y\notin K\), existen \(\varphi\in E^*\) y \(\alpha\in\R\) con \(\operatorname{Re}\varphi(y)<\alpha\le\operatorname{Re}\varphi(k)\) para todo \(k\in K\).
+    \item \textbf{Hahn--Banach, separación} (Cor.~5.3.5, Obs.~5.3.2). Si \(K\subset E\) es convexo, cerrado, no vacío e \(y\notin K\), existen \(\varphi\in E^*\) y \( \alpha\in\R \) con \(\operatorname{Re}\varphi(y)<\alpha\le\operatorname{Re}\varphi(k)\) para todo \(k\in K\).
     \item \textbf{Kakutani} (Teo.~5.7.1). Si \(E\) es reflexivo, \(\overline{B}\) es débilmente compacta.
-    \item \textbf{Propiedad de la intersección finita (PIF).} Sea \(X\) un espacio topológico compacto y \(\{F_i\}_{i\in I}\) una familia de cerrados de \(X\) tal que toda intersección finita \(F_{i_1}\cap\dots\cap F_{i_n}\) es no vacía. Entonces \(\bigcap_{i\in I}F_i\neq\varnothing\).
+    \item \textbf{Propiedad de la intersección finita (PIF).} Sea \(X\) un espacio topológico compacto y \( {\{F_i\}}_{i\in I}\) una familia de cerrados de \(X\) tal que toda intersección finita \(F_{i_1}\cap\dots\cap F_{i_n}\) es no vacía. Entonces \(\bigcap_{i\in I}F_i\neq\varnothing \).
+    \item \textbf{Mazur}, (Cor.~5.5.3) Si \(K\subset E\) es convexo y cerrado, entonces es débilmente cerrado.
 \end{enumerate}
-
-\noindent\emph{Por qué vale (C).} Si \(\bigcap_iF_i=\varnothing\), los abiertos \(X\setminus F_i\) cubren \(X\). Por compacidad alcanzan finitos: \(X=\bigcup_{k=1}^n(X\setminus F_{i_k})\), es decir \(F_{i_1}\cap\dots\cap F_{i_n}=\varnothing\), lo que contradice la hipótesis. Es un enunciado puramente topológico: no usa sucesiones ni métricas, y por eso se puede aplicar a la topología débil, que en general no es metrizable (y donde ``compacto'' no equivale a ``secuencialmente compacto'').
-
-\begin{lema}[Mazur, Cor.~5.5.3]
-    Si \(K\subset E\) es convexo y cerrado, entonces es débilmente cerrado.
-\end{lema}
-\begin{proof}
-    Sea \(y\notin K\) y \(\varphi,\alpha\) como en (A). El conjunto \(\{z:\operatorname{Re}\varphi(z)<\alpha\}\) es débilmente abierto, contiene a \(y\) y no corta a \(K\). Luego \(E\setminus K\) es débilmente abierto.
-\end{proof}
 
 \section*{Tema}
 
@@ -62,54 +58,41 @@ Se usan sin demostración (referencias al apunte):
 \end{teorema}
 
 \begin{proof}
-    Sea \(d=\dist(x,C)\).
-
-    \medskip
-    \noindent\textbf{1. Existencia.} Para \( r\in(d,d+1] \) sea \(K_r = C \cap \{z:\norm{x-z}\le r \} \).
-    \begin{itemize}
-        \item \(K_r \neq \varnothing \): como \(r>d\), hay \(c\in C\) con \(\norm{x-c}<r\).
-        \item \(K_r\) es convexo y cerrado (intersección de dos conjuntos convexos y cerrados) y acotado.
-    \end{itemize}
-    Luego cada \(K_r\) es débilmente cerrado (Mazur), y \(K_{d+1}\) es además débilmente compacto: es débilmente cerrado y está contenido en un múltiplo de \(\overline{B}\), que es débilmente compacto por Kakutani (la homotecia \(z\mapsto\rho z\) es un homeomorfismo débil).
+    Sea \(d=\dist(x,C)\), veamos la existencia del \(c_0\in C\) que realiza la distancia. Para \( r\in(d,d+1] \) si definimos \(K_r := C \cap \{z:\norm{x-z}\le r \} \) ocurre que \(K_r \neq \varnothing \) pues como \(r>d\), hay \(c\in C\) con \(\norm{x-c}<r\), y cada \(K_r\) es convexo y cerrado (intersección de dos conjuntos convexos y cerrados) y acotado.
+    Luego cada \(K_r\) es débilmente cerrado (D), y \(K_{d+1}\) es además débilmente compacto: es débilmente cerrado y está contenido en un múltiplo trasladado de \(\overline{B}\), que es débilmente compacto por (B) (la homotecia \(z\mapsto\rho z\) es un homeomorfismo débil).
 
     Ahora aplicamos la PIF (C) con \(X=K_{d+1}\) con la topología débil y la familia \( {\{K_r\}}_{d<r\le d+1}\). Se cumplen sus hipótesis:
     \begin{itemize}
         \item \(X=K_{d+1}\) es compacto (con la topología débil), como vimos arriba.
         \item Cada \(K_r\) está contenido en \(X\) (pues \(r\le d+1\)) y es débilmente cerrado, luego es cerrado en \(X\).
-        \item Toda intersección finita es no vacía: como \(K_r\subset K_s\) si \(r\le s\), vale \(K_{r_1}\cap\dots\cap K_{r_n}=K_{\min r_i}\neq\varnothing \).
+        \item Toda intersección finita es no vacía: como \(K_r \subseteq K_s\) si \(r \le s\), vale \(K_{r_1}\cap\dots\cap K_{r_n}=K_{\min r_i}\neq\varnothing \).
     \end{itemize}
     Por lo tanto existe
     \[
         c_0\in\bigcap_{d<r\le d+1}K_r .
     \]
-    (Es acá donde hace falta la reflexividad: sin ella, \(K_{d+1}\) puede no ser débilmente compacto y la PIF no se puede aplicar. La intersección es de infinitos conjuntos no vacíos encajados, y sin compacidad podría ser vacía; es lo que pasa en el ejemplo de \(\mathcal C_0\) de la observación final.)
+
     Entonces \(c_0\in C\), así que \(\norm{x-c_0}\ge d\), y \(\norm{x-c_0}\le r\) para todo \(r>d\), así que \(\norm{x-c_0}\le d\). Luego \(\norm{x-c_0}=d\).
 
-    \medskip
-    \noindent\textbf{2. Unicidad.} Como \(x\notin C\) y \(C\) es cerrado, \(d>0\). Sean \(c_0\neq c_1\) en \(C\) con \(\norm{x-c_0}=\norm{x-c_1}=d\). Los vectores \(u=\frac{x-c_0}{d}\) y \(v=\frac{x-c_1}{d}\) tienen norma \(1\) y son distintos, así que por convexidad estricta
+    Para ver la unicidad, supongamos ahora que \( E \) es estrictamente convexo, como \(x \notin C\) y \(C\) es cerrado, \(d>0\). Si existieran \(c_0\neq c_1\) en \(C\) con \(\norm{x-c_0}=\norm{x-c_1}=d\), los vectores \(u=\frac{x-c_0}{d}\) y \(v=\frac{x-c_1}{d}\) tienen norma \(1\) y son distintos, así que por convexidad estricta
     \[
         \tfrac1d\,\norm{x-\tfrac{c_0+c_1}{2}}=\norm{\tfrac{u+v}{2}}<1 .
     \]
     Pero \(\frac{c_0+c_1}{2}\in C\), y está a distancia \(<d\) de \(x\): contradicción.
 \end{proof}
 
-\noindent\textbf{Observación (necesidad de las hipótesis).}
-Sin \(C\) cerrado: \(C=(0,1)\subset\R \), \(x=0\) (el ínfimo no se alcanza).
-Sin convexidad estricta: \( C=\R\times \{0\} \), \(x=(0,1)\) en \((\R^2,\norm{\cdot}_\infty)\).
-Sin reflexividad: en \(\mathcal C_0\) (sucesiones que tienden a \(0\), norma \( \infty \)), el hiperplano \( \{ \xi:\sum_n2^{-n}\xi_n=1\} \) está a distancia \(1\) de \(0\), pero ningún punto suyo tiene norma \(1\).
-
 \section*{Ejercicio}
 
 \noindent\emph{Enunciado.} Sea \(\h \neq \{0\} \) un espacio de Hilbert y \(T\) un operador lineal. Si el conjunto \(V\) de autovectores de \(T\) tiene interior no vacío, entonces \(T=\lambda I\) para algún escalar \( \lambda \).
 
 \medskip
-\noindent\emph{Demostración.} Si \(V^\circ \neq \varnothing \implies \exists v_0 \in V, r > 0 \, : \, B(v_0,r)\subset V \). Como \(0 \notin V\), se tiene \(v_0 \neq 0\); sea \( \lambda \) el autovalor asociado a \(v_0 \implies Tv_0 = \lambda v_0\).
+\noindent\emph{Demostración.} Si la dimensión de \( \h \) es \(1\), el resultado es trivial. Si \(V^\circ \neq \varnothing \implies \exists \, v_0 \in V \setminus \{ 0 \} \) con autovalor asociado \( \lambda \) y \( r > 0 \, : \, B(v_0,r)\subset V \).
 
-Sea \(w \in \mathcal{H} \setminus \{0\} \) ortogonal a \(v_0\) y \(w' := \frac{r}{2\norm{w}}w\). Entonces \(w' \neq 0\), \(w' \perp v_0\) y \(\norm{w'} = \frac{r}{2} < r\). Luego:
+Sea \(w \in \mathcal{H} \setminus \{0\} \) ortogonal a \(v_0\) y \(w' := \frac{r}{2\norm{w}}w \neq 0\). Entonces \(w' \perp v_0\) y \(\norm{w'} = \frac{r}{2} < r\). Luego:
 \[
     \norm{(v_0 + w') - v_0} = \norm{w'} < r, \qquad \norm{(v_0 - w') - v_0} = \norm{-w'} = \norm{w'} < r,
 \]
-por lo que \(v_0 + w', v_0 - w' \in B(v_0, r) \subset V\). Entonces \( \exists \kappa_+\) y \(\kappa_-\) escalares tales que:
+por lo que \(v_0 + w', v_0 - w' \in B(v_0, r) \subset V\). Entonces \( \exists \, \kappa_+\) y \(\kappa_-\) escalares tales que:
 \[
     T(v_0+w') = \kappa_+(v_0+w'), \qquad T(v_0-w') = \kappa_-(v_0-w').
 \]
@@ -121,17 +104,14 @@ de donde
 \[
     (\kappa_+ + \kappa_- - 2\lambda)\,v_0 + (\kappa_+ - \kappa_-)\,w' = 0.
 \]
-Como \(v_0 \neq 0\), \(w' \neq 0\) y \(\langle v_0, w' \rangle = 0\), los vectores \(v_0\) y \(w'\) son linealmente independientes (si \(av_0 + bw' = 0\), al tomar producto interno con \(v_0\) queda \(a\norm{v_0}^2 = 0 \implies a = 0\), y análogamente \(b = 0\)). Por lo tanto:
+Como los vectores \(v_0\) y \(w'\) son l.i.~(si \(av_0 + bw' = 0\), al tomar producto interno con \(v_0\) queda \(a\norm{v_0}^2 = 0 \implies a = 0\), y análogamente \(b = 0\)). Por lo tanto:
 \[
     \kappa_+ - \kappa_- = 0, \qquad \kappa_+ + \kappa_- = 2\lambda \quad\Longrightarrow\quad \kappa_+ = \kappa_- = \lambda.
 \]
-En particular, \(T(v_0 + w') = \lambda(v_0 + w')\). Desarrollando por linealidad:
-\[
-    Tv_0 + Tw' = \lambda v_0 + \lambda w' \quad\Longrightarrow\quad Tw' = \lambda w',
-\]
+En particular, \[T(v_0 + w') = \lambda(v_0 + w') \implies Tv_0 + Tw' = \lambda v_0 + \lambda w' \quad\Longrightarrow\quad Tw' = \lambda w'\]
 y multiplicando por \(\frac{2\norm{w}}{r}\) resulta \(Tw = \lambda w\). Para \(w = 0\) la igualdad \(Tw = \lambda w\) es inmediata.
 
-Finalmente, todo \(x \in \mathcal{H}\) se descompone ortogonalmente respecto de \(\operatorname{span}\{v_0\}\) como
+Finalmente, todo \(x \in \mathcal{H}\) se descompone ortogonalmente respecto de \( \operatorname{span}\{v_0\} \) como
 \[
     x = \alpha v_0 + w, \qquad \alpha = \frac{\langle x, v_0 \rangle}{\norm{v_0}^2}, \quad w = x - \alpha v_0 \perp v_0.
 \]
@@ -141,34 +121,38 @@ Por linealidad y aplicando lo anterior,
 \]
 es decir, \(T = \lambda I\). \hfill \( \square \)
 
-\vspace{.5cm}
+\begin{comment}
 
-\noindent\textbf{Observación.} No hace falta que sea Hilbert, ni Banach. La hipótesis del interior es necesaria: \(T(x,y)=(x,2y)\) en \(\R^2\) tiene como autovectores a los dos ejes (sin el origen), un conjunto de interior vacío, y \(T\neq\lambda I\).
+    \vspace{.5cm}
 
-\vspace{.5cm}
+    \noindent\textbf{Observación.} No hace falta que sea Hilbert, ni Banach. La hipótesis del interior es necesaria: \(T(x,y)=(x,2y)\) en \(\R^2\) tiene como autovectores a los dos ejes (sin el origen), un conjunto de interior vacío, y \(T\neq\lambda I\).
 
-Prueba con menos hipótesis:
+    \vspace{.5cm}
 
-\begin{proof}
-    Sean \(v_0\in V\) y \(r>0\) con \(B(v_0,r)\subset V\); en particular \(0\notin B(v_0,r)\). Un autovector tiene un único autovalor (si \(\lambda v=\mu v\) con \(v\neq0\), entonces \( \lambda=\mu \)). Sea \( \lambda \) el autovalor de \(v_0\).
+    Prueba con menos hipótesis:
 
-    \medskip
-    \noindent\textbf{Paso 1: todo \(v\in B(v_0,r)\) tiene autovalor \(\lambda\).} Sea \(\mu\) el autovalor de \(v\).
-    \begin{itemize}
-        \item Si \(v=cv_0\) (dependientes), entonces \(Tv=c\lambda v_0=\lambda v\), luego \(\mu=\lambda\).
-        \item Si \(v,v_0\) son independientes, sea \(w=\frac{v_0+v}{2}\). Como \(\norm{w-v_0}=\frac12\norm{v-v_0}<r\), vale \(w\in V\); sea \(\kappa\) su autovalor. Entonces
-              \[
-                  \tfrac\lambda2v_0+\tfrac\mu2v=Tw=\kappa w=\tfrac\kappa2v_0+\tfrac\kappa2v ,
-              \]
-              y por independencia lineal \(\lambda=\kappa=\mu \).
-    \end{itemize}
+    \begin{proof}
+        Sean \(v_0\in V\) y \(r>0\) con \(B(v_0,r)\subset V\); en particular \(0\notin B(v_0,r)\). Un autovector tiene un único autovalor (si \(\lambda v=\mu v\) con \(v\neq0\), entonces \( \lambda=\mu \)). Sea \( \lambda \) el autovalor de \(v_0\).
 
-    \medskip
-    \noindent\textbf{Paso 2: \(T=\lambda I\).} Si \(\norm{w}<r\), entonces \(v_0+w\in B(v_0,r)\), y por el Paso~1
-    \[
-        Tw=T(v_0+w)-Tv_0=\lambda(v_0+w)-\lambda v_0=\lambda w .
-    \]
-    Si \(w\neq0\) es arbitrario, \(w'=\frac{r}{2\norm{w}}w\) tiene \(\norm{w'}<r\), luego \(Tw'=\lambda w'\); multiplicando por \(\frac{2\norm{w}}{r}\) resulta \(Tw=\lambda w\). Como también \(T0=\lambda 0\), concluimos \(T=\lambda I\).
-\end{proof}
+        \medskip
+        \noindent\textbf{Paso 1: todo \(v\in B(v_0,r)\) tiene autovalor \(\lambda\).} Sea \(\mu\) el autovalor de \(v\).
+        \begin{itemize}
+            \item Si \(v=cv_0\) (dependientes), entonces \(Tv=c\lambda v_0=\lambda v\), luego \(\mu=\lambda\).
+            \item Si \(v,v_0\) son independientes, sea \(w=\frac{v_0+v}{2}\). Como \(\norm{w-v_0}=\frac12\norm{v-v_0}<r\), vale \(w\in V\); sea \(\kappa\) su autovalor. Entonces
+                  \[
+                      \tfrac\lambda2v_0+\tfrac\mu2v=Tw=\kappa w=\tfrac\kappa2v_0+\tfrac\kappa2v ,
+                  \]
+                  y por independencia lineal \(\lambda=\kappa=\mu \).
+        \end{itemize}
+
+        \medskip
+        \noindent\textbf{Paso 2: \(T=\lambda I\).} Si \(\norm{w}<r\), entonces \(v_0+w\in B(v_0,r)\), y por el Paso~1
+        \[
+            Tw=T(v_0+w)-Tv_0=\lambda(v_0+w)-\lambda v_0=\lambda w .
+        \]
+        Si \(w\neq0\) es arbitrario, \(w'=\frac{r}{2\norm{w}}w\) tiene \(\norm{w'}<r\), luego \(Tw'=\lambda w'\); multiplicando por \(\frac{2\norm{w}}{r}\) resulta \(Tw=\lambda w\). Como también \(T0=\lambda 0\), concluimos \(T=\lambda I\).
+    \end{proof}
+
+\end{comment}
 
 \end{document}
