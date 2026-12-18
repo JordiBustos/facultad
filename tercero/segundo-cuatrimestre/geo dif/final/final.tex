@@ -268,7 +268,7 @@ Esta sección es de preliminares. Nada de lo que sigue es profundo, pero convien
 \begin{definicion}[Curva regular y longitud]
     Sea \( I \subseteq \R \) un intervalo.
     \begin{enumerate}[label=\arabic*.]
-        \item Una \textbf{curva parametrizada regular} es una función \( \gamma : I \to \R^2 \) de clase \( C^1 \) tal que \( \gamma'(t) \neq 0 \) para todo \( t \in I \).
+        \item Una \textbf{curva parametrizada regular} es una función \( \gamma : I \to \R^2 \) de clase \( C^\infty \) tal que \( \gamma'(t) \neq 0 \) para todo \( t \in I \).
         \item Si \( I = [a, b] \), la \textbf{longitud} de \( \gamma \) es
               \[
                   \ell(\gamma) = \int_a^b \abs{\gamma'(t)} \, \mathrm{d}t.
@@ -463,7 +463,8 @@ Dos viejos conocidos, con sus casos de igualdad (que son los que nos van a impor
 \newpage
 \section{La demostración de Schmidt}\label{sec:schmidt}
 
-Antes de meternos en las cuentas conviene saber para dónde vamos. La demostración es de naturaleza geométrica y consiste en comparar la curva con una circunferencia:
+La demostración la hacemos en tres pasos.
+
 \begin{enumerate}[label=\arabic*.]
     \item Se eligen dos rectas verticales tangentes a la curva \( \alpha \), \( x = -r \) y \( x = r \), que la dejan en el medio. Se considera la circunferencia de radio \( r \) centrada en el origen, que vive en la misma franja.
     \item A cada punto \( (x(s), y(s)) \) de la curva se le asocia el punto \( (x(s), \bar y(s)) \) de la circunferencia con la misma abscisa.
@@ -521,6 +522,7 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
         -\int_0^L \bar y \, x' \, \mathrm{d}s & = \int_0^{s_1} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s - \int_{s_1}^{L} \sqrt{r^2 - x^2} \, x' \, \mathrm{d}s                           \\
                                               & = \int_{-r}^{r} \sqrt{r^2 - u^2} \, \mathrm{d}u - \int_{r}^{-r} \sqrt{r^2 - u^2} \, \mathrm{d}u = 2 \cdot \frac{\pi r^2}{2} = \pi r^2
     \end{align*}
+    \emph{Aclaración:} no podemos obtener esto directamente del Teorema de Green aplicado a \( s \mapsto (x(s), \bar y(s)) \), porque esa curva no cumple sus hipótesis. En general no es simple ni de clase \( C^1 \) (\( \bar y \) no es derivable donde \( x = \pm r \)).
 
     Acá viene la idea central. Por el Corolario~\ref{cor:area}, \( A = \int_0^L x \, y' \, \mathrm{d}s \). Sumando con el Paso 2, los dos integrandos se combinan en un producto escalar:
     \begin{align*}
@@ -534,19 +536,42 @@ Para la igualdad hay que ir mirando en qué lugar se usó cada desigualdad. La F
     \]
     Dividiendo por \( r > 0 \) se obtiene \( \sqrt{\pi A} \leq L/2 \), es decir, \( 4\pi A \leq L^2 \).
 
-    Veamos ahora cuando ocurre la igualdad.
-    Supongamos \( L^2 = 4\pi A \), es decir, \( L/2 = \sqrt{\pi A} \). Entonces las dos desigualdades de~\eqref{eq:schmidt} son igualdades, y cada una da información:
-    \begin{itemize}[leftmargin=2em]
-        \item \emph{Igualdad en AM--GM} (Lema~\ref{lema:amgm}, con \( a = A \), \( b = \pi r^2 \)): \( A = \pi r^2 \). En particular, \( L^2 = 4\pi A = 4\pi^2 r^2 \), o sea \( L = 2\pi r \).
-        \item \emph{Igualdad en Cauchy--Schwarz}: significa \( \int_0^L \big[ r - (x, \bar y) \cdot (y', -x') \big] \mathrm{d}s = 0 \). El integrando es continuo y \( \geq 0 \) (Lema~\ref{lema:cs}), por lo que es idénticamente nulo. Entonces vale la igualdad en el Lema~\ref{lema:cs} en cada punto, y como \( \abs{(y', -x')} = 1 \) resulta \( (x, \bar y) = r \, (y', -x') \). Quedándonos con la primera coordenada,
+    Veamos ahora qué ocurre con \( \alpha \) si \( L^2 = 4\pi A \), es decir, si \( L/2 = \sqrt{\pi A} \). Multiplicando por \( r \), el extremo derecho de~\eqref{eq:schmidt} pasa a valer \( rL/2 = r\sqrt{\pi A} \), que es justamente el extremo izquierdo. Luego la cadena de desigualdades queda
+    \[
+        r \sqrt{\pi A} \;\overset{\text{(i)}}{\leq}\; \frac{A + \pi r^2}{2} \;\overset{\text{(ii)}}{\leq}\; \frac{rL}{2} = r \sqrt{\pi A},
+    \]
+    y por lo tanto \textbf{las dos desigualdades (i) y (ii) son igualdades}. Cada una da información distinta:
+
+    \begin{enumerate}[label=(\alph*), leftmargin=2em]
+        \item \emph{Igualdad en AM--GM (i).} Por el Lema~\ref{lema:amgm} con \( a = A \) y \( b = \pi r^2 \), la igualdad \( \sqrt{A \cdot \pi r^2} = \frac{A + \pi r^2}{2} \) vale si y solo si \( A = \pi r^2 \). En particular,
+              \[
+                  L^2 = 4\pi A = 4\pi^2 r^2, \qquad \text{o sea} \qquad L = 2\pi r.
+              \]
+        \item \emph{Igualdad en Cauchy--Schwarz (ii).} La igualdad \( \frac{A + \pi r^2}{2} = \frac{rL}{2} \) dice que \( A + \pi r^2 = rL \). Pero antes vimos que
+              \[
+                  A + \pi r^2 = \int_0^L (x, \bar y) \cdot (y', -x') \, \mathrm{d}s \qquad \text{y} \qquad rL = \int_0^L r \, \mathrm{d}s,
+              \]
+              de modo que
+              \[
+                  \int_0^L \Big[ r - (x, \bar y) \cdot (y', -x') \Big] \mathrm{d}s = 0.
+              \]
+              El integrando es continuo y, por el Lema~\ref{lema:cs}, es \( \geq 0 \) en cada punto (pues \( (x, \bar y) \cdot (y', -x') \leq \abs{(x, \bar y)} \abs{(y', -x')} = r \)). Una función continua y no negativa cuya integral es nula es idénticamente nula, así que
+              \[
+                  (x(s), \bar y(s)) \cdot (y'(s), -x'(s)) = r = \abs{(x(s), \bar y(s))} \, \abs{(y'(s), -x'(s))} \qquad \text{para todo } s,
+              \]
+              es decir, vale la igualdad en Cauchy--Schwarz \emph{en cada punto}. Como \( \abs{(y', -x')} = 1 \) y \( \abs{(x, \bar y)} = r \), el Lema~\ref{lema:cs} nos dice que
+              \[
+                  (x, \bar y) = r \, (y', -x') \qquad \text{para todo } s.
+              \]
+              Igualando primeras coordenadas,
               \[
                   x = r \, y' \quad \text{para todo } s.
-                  \tag{\(\ast\ast\)}\label{eq:igualdad-x}
+                  \tag{\(\ast\ast \)}\label{eq:igualdad-x}
               \]
-    \end{itemize}
+    \end{enumerate}
     Ya sabemos entonces que \( A = \pi r^2 \) y que se cumple~\eqref{eq:igualdad-x}. Falta obtener una relación análoga para \( y \).
 
-    Para esto se usa que la prueba no depende de la dirección elegida. Recordemos que habíamos trasladado a' \( x \) para que su rango sea \( [-r, r] \); sin esa traslación,~\eqref{eq:igualdad-x} se lee
+    Para esto se usa que la prueba no depende de la dirección elegida. Recordemos que habíamos trasladado a \( x \) para que su rango sea \( [-r, r] \); sin esa traslación,~\eqref{eq:igualdad-x} se lee
     \[
         x - x_0 = r \, y',
     \]
